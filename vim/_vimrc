@@ -1,10 +1,15 @@
+runtime keymap/keymap.vim
+colorscheme Mtwtheme
+
 " 文字コード設定"
 set encoding=utf-8
 scriptencoding utf-8
+set relativenumber
 
 " ファイルを上書きする前にバックアップを作ることを無効化
 set nowritebackup
 set nobackup
+
 
 " vimの矩形選択で文字がなくても右へ進める
 set virtualedit=block
@@ -34,23 +39,13 @@ set incsearch
 
 " 検索結果をハイライト表示
 set hlsearch
-"---------------------------------------------------------------
-" ctag
-"---------------------------------------------------------------
-set tags=./tags;,tags;
 
 "-------------------------------------------------------------------
-" 編集設定 
+" 編集設定
 "-------------------------------------------------------------------
+
 " 新しい行を挿入したとき、新しい行のインデントを現在行と同じくする
 set autoindent
-
-"-------------------------------------------------------------------
-" 表示設定
-"-------------------------------------------------------------------
-colorscheme default
-""highlight CursorIM guifg=black guibg=yellow
-""highlight Cursor guifg=black guibg=yellow
 
 " エラーメッセージの表示時にビープを鳴らさない
 set noerrorbells
@@ -70,7 +65,7 @@ set cmdheight=2
 "ステータス行を常に表示
 set laststatus=2
 
-" ウィンドウの右下にまだ実行していない入力中のコマンドを表示 
+" ウィンドウの右下にまだ実行していない入力中のコマンドを表示
 set showcmd
 
 " カーソルがある画面上の行をursorLineで強調する。
@@ -82,7 +77,6 @@ set display=lastline
 " タブ文字をで表示し、行末に$で表示(nolistで非表示)
 set list
 
-
 " 行末のスペースを可視化
 set listchars=tab:^\ ,trail:~
 
@@ -91,6 +85,7 @@ set history=10000
 
 " 入力モードでtabキー押下時に半角スペースを挿入
 "set expandtab
+
 " 入力モードでtabキー押下時に半角スペースを挿入しない
 set noexpandtab
 
@@ -117,6 +112,7 @@ set guioptions+=R
 
 " 対応する括弧を強調表示
 set showmatch
+
 " 開業時に入力された行の末尾に合わせて次の行のインデントを増減する
 set smartindent
 
@@ -136,9 +132,9 @@ set number
 set textwidth=0
 
 " コマンドの一部を画面の最下行に表示する。
-
 " 行の折り返し表示しない。
 set nowrap
+
 " 行の折り返し表示をする。
 "set wrap
 
@@ -147,12 +143,6 @@ set nowrap
 
 " ヤンクでクリップボードにコピー
 set clipboard=unnamed,autoselect
-
-" Escの2回押しでハイライト消去
-nnoremap <Esc><Esc> :nohlsearch<CR><ESC>
-
-" シンタックスハイライト
-syntax enable
 
 " auto reload .vimrc
 augroup source-vimrc
@@ -175,23 +165,11 @@ augroup MyXML
         autocmd Filetype html inoremap <buffer> </ </<C-x><C-o>
 augroup END
 
-" C言語の括弧とクォーテーションの自動補完
-inoremap { {}<LEFT>
-inoremap [ []<LEFT>
-inoremap ( ()<LEFT>
-inoremap " ""<LEFT>
-inoremap ' ''<LEFT>
-inoremap < <><LEFT>
-
 " ウィンドウの縦幅
-set lines=80
+set lines=100
 
 " ウィンドウの横幅
-set columns=180
-
-
-" ダーク系のカラースキームを使う
-set background=dark
+set columns=300
 
 " grepで自動的にquickfix-windowを開く
 autocmd QuickFixCmdPost *grep* cwindow
@@ -211,9 +189,9 @@ endif
 "call submode#map('bufmove', 'n', '', '<', '<C-w><')
 "call submode#map('bufmove', 'n', '', '+', '<C-w>+')
 "call submode#map('bufmove', 'n', '', '-', '<C-w>-')
-
 " undofileを無効化"
 set noundofile
+
 "virtualモードの時にスターで選択位置のコードを検索するようにする"
 xnoremap * :<C-u>call <SID>VSetSearch()<CR>/<C-R>=@/<CR><CR>
 xnoremap # :<C-u>call <SID>VSetSearch()<CR>?<C-R>=@/<CR><CR>
@@ -239,104 +217,67 @@ set whichwrap=b,s,h,l,<,>,[,]
 " カーソルが何行目の何列目に置かれているかを表示する"
 set ruler
 
-"===============================================================
-"キーバインド設定
-"===============================================================
-" Normalモード時にsを入力しても何もしない "
-nnoremap s <Nop>
-
-" 下のWindowにカーソルを移動 "
-nnoremap sj <C-w>j
-
-" 上のWindowにカーソルを移動 "
-nnoremap sk <C-w>k
-
-" 右のWindowにカーソルを移動 "
-nnoremap sl <C-w>l
-
-" 左のWindowにカーソルを移動 "
-nnoremap sh <C-w>h
-nnoremap sJ <C-w>J
-nnoremap sK <C-w>K
-nnoremap sL <C-w>L
-nnoremap sH <C-w>H
-
-" 右のタブに移動 "
-nnoremap sn gt
-
-" 左のタブに移動 "
-nnoremap sp gT
-nnoremap sr <C-w>r
-nnoremap s= <C-w>=
-nnoremap sw <C-w>w
-nnoremap so <C-w>_<C-w>|
-nnoremap sO <C-w>=
-nnoremap sN :<C-u>bn<CR>
-nnoremap sP :<C-u>bp<CR>
-
-" 新しいタブを作成 "
-nnoremap st :<C-u>tabnew<CR>
-"nnoremap sT :<C-u>Unite tab<CR>
-
-" Windowを横に分割 "
-nnoremap ss :<C-u>sp<CR>
-
-" Windowを縦に分割 "
-nnoremap sv :<C-u>vs<CR>
-
-" Windowを閉じる"
-nnoremap sq :<C-u>q<CR>
-nnoremap sQ :<C-u>bd<CR>
-nnoremap sb :<C-u>Unite buffer_tab -buffer-name=file<CR>
-nnoremap sB :<C-u>Unite buffer -buffer-name=file<CR>
-nnoremap <C-z> :<C-u>undo<CR>
-
-" モード中に素早く<C-j>と入力した場合はESCとみなす "
-noremap <C-j> <Esc>
-inoremap <C-j> <Esc>
-
-" 数字のインクリメントとデクリメントを分かりやすく"
-nnoremap + <C-a>
-nnoremap - <C-x>
-
-" Shift + 矢印でウィンドウサイズを変更"
-nnoremap <S-Left> <C-w><<CR>
-nnoremap <S-Right> <C-w>><CR>
-nnoremap <S-Up> <C-w>-<CR>
-nnoremap <S-Down> <C-w>+<CR>
-
 "---------------------------------------------------------------
-" GNU GLOBAL(gtags)
+" ctag
 "---------------------------------------------------------------
-" Ctrl-q 検索結果Windowを閉じる "
-nnoremap <C-q> <C-w><C-w><C-w>q
+set tags=./tags;,tags;
 
-" Ctrl-g ソースコードの grep "
-nnoremap <C-g> :Gtags -g
+"===================================================================
+" PlantUML
+"===================================================================
+" -----------------------------
+" PlantUMLでPNG/SVG生成キーバインド
+" -----------------------------
+autocmd FileType plantuml nnoremap <buffer> <F1> :PumlPng<CR>
+autocmd FileType plantuml nnoremap <buffer> <F2> :PumlSvg<CR>
 
-" Ctrl-l このファイルの関数一覧 "
-nnoremap <C-l> :Gtags -f %<CR>
+" -----------------------------
+" PlantUML :make → 生成 → 自動で開く（Windows向け）
+" -----------------------------
+augroup plantuml_make_open
+  autocmd!
+  autocmd FileType plantuml command! -buffer PumlPng call s:PlantUmlMakeAndOpen('png')
+  autocmd FileType plantuml command! -buffer PumlSvg call s:PlantUmlMakeAndOpen('svg')
+augroup END
 
-" Ctrl-j カーソル以下の定義元を探す "
-nnoremap <C-j> :Gtags <C-r><C-w><CR>
+" 既定アプリで開く（Windows cmd.exe 用・shellescape 不使用）
+function! s:OpenWithDefaultApp(path) abort
+  " / → \ に変換
+  let l:winpath = tr(a:path, '/', '\')
+  if !filereadable(l:winpath)
+    echohl ErrorMsg
+    echom '[PlantUML] 出力ファイルが見つかりません: ' . l:winpath
+    echohl None
+    return
+  endif
+  " ★重要★ shellescape() は使わない
+  " cmd.exe の start は "" をタイトルとして要求する
+  execute 'silent! !cmd.exe /c start "" "' . l:winpath . '"'
+endfunction
 
-" Ctrl-k カーソル以下の使用箇所を探す "
-nnoremap <C-k> :Gtags -r <C-r><C-w><CR>
+" make で生成してから、生成物を開く
+function! s:PlantUmlMakeAndOpen(ext) abort
 
-" Ctrl-n 次の検索結果へジャンプする "
-nnoremap <C-n> :cn<CR>
+  " 1) 形式で makeprg を切替（PlantUML CLIの形式指定: -tsvg など）[3](https://dev.classmethod.jp/articles/shuntaka-asciidoc-denops-hono/)
+  if a:ext ==# 'svg'
+    execute 'setlocal makeprg=plantuml\ -tsvg\ %'
+  else
+    execute 'setlocal makeprg=plantuml\ %'
+  endif
 
-" Ctrl-p 前の検索結果へジャンプする "
-nnoremap <C-p> :cp<CR>
+  " 2) 生成（:make は makeprg を実行する）[2](https://qiita.com/taketin/items/5cc7ff13b32492d9e2ad)
+  silent make
 
-"---------------------------------------------------------------
-" insert mode like emace
-"---------------------------------------------------------------
-""inoremap <C-p> <Up>
-""inoremap <C-n> <Down>
-inoremap <C-b> <left>
-inoremap <C-f> <right>
-inoremap <C-a> <Home>
-inoremap <C-e> <End>
-inoremap <C-d> <Del>
-inoremap <C-h> <BS>
+  " 3) エラーがあれば quickfix を開いて終了（開かない）
+  if len(getqflist()) > 0
+    copen
+    echohl ErrorMsg | echom '[PlantUML] 生成エラーのため画像は開きません（quickfix参照）' | echohl None
+    return
+  endif
+
+  " 4) 出力ファイル（同じフォルダ・同名）
+  let l:out = expand('%:p:r') . '.' . a:ext
+
+  " 5) 既定アプリで開く
+  call s:OpenWithDefaultApp(l:out)
+endfunction
