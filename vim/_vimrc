@@ -70,6 +70,11 @@ set showcmd
 
 " カーソルがある画面上の行をursorLineで強調する。
 set cursorline
+augroup CursorLineOnlyActiveWindow
+	autocmd!
+	autocmd VimEnter,WinEnter,BufWinEnter * setlocal cursorline
+	autocmd WinLeave * setlocal nocursorline
+augroup END
 
 " 省略されずに表示
 set display=lastline
