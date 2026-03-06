@@ -115,3 +115,5 @@ nnoremap <C-n> :cn<CR>
 
 " Ctrl-p 前の検索結果へジャンプする "
 nnoremap <C-p> :cp<CR>
+
+nnoremap <C-e> :NERDTreeToggle<CR>
