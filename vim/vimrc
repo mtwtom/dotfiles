@@ -26,6 +26,8 @@ call plug#end()
 
 runtime common.vim
 
+nnoremap <C-e> :NERDTreeToggle<CR>
+
 colorscheme Mtwtheme
 
 " メッセージ表示欄を2行確保
