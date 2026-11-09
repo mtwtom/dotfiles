@@ -7,6 +7,7 @@ Set-Alias -Name g -Value git
 Set-Alias -Name v -Value vim
 # nv is a built-in read-only alias of New-Variable, so -Force is required
 Set-Alias -Name nv -Value nvim -Force
+Set-Alias -Name ai -Value claude
 
 function ..  { Set-Location .. }
 function ... { Set-Location ../.. }
