@@ -254,11 +254,39 @@ endfunction
 "===================================================================
 " Marp export key bindings
 "===================================================================
+function! s:MarpExport(opts, ext) abort
+  update
+  " shellslash が有効だと shellescape() が単一引用符を使い、cmd.exe では
+  " パスとして解釈されない。shellslash は Windows 版にしかない。
+  let l:has_ssl = exists('+shellslash')
+  if l:has_ssl
+    let l:ssl = &shellslash
+    set noshellslash
+  endif
+  try
+    let l:src = shellescape(expand('%:p'))
+    let l:dst = shellescape(expand('%:p:r') . a:ext)
+  finally
+    if l:has_ssl
+      let &shellslash = l:ssl
+    endif
+  endtry
+  silent execute '!marp ' . a:opts . ' ' . l:src . ' -o ' . l:dst
+  let l:status = v:shell_error
+  " Vim は :silent ! の後に画面の再描画が必要
+  redraw!
+  if l:status != 0
+    echohl ErrorMsg
+    echomsg 'marp failed: exit ' . l:status
+    echohl None
+  endif
+endfunction
+
 "PDF出力: <Leader> m p"
-nnoremap <silent> <leader>mp :update<CR>:silent execute '!marp --pdf ' . shellescape(expand('%:p')) . ' -o ' . shellescape(expand('%:p:r') . '.pdf')<CR>
+nnoremap <silent> <leader>mp :<C-u>call <SID>MarpExport('--pdf', '.pdf')<CR>
 
 "PPTX出力: <Leader> m x"
-nnoremap <silent> <leader>mx :update<CR>:silent execute '!marp --pptx ' . shellescape(expand('%:p')) . ' -o ' . shellescape(expand('%:p:r') . '.pptx')<CR>
+nnoremap <silent> <leader>mx :<C-u>call <SID>MarpExport('--pptx', '.pptx')<CR>
 
 "HTML出力: <Leader> m h"
-nnoremap <silent> <leader>mh :update<CR>:silent execute '!marp ' . shellescape(expand('%:p')) . ' -o ' . shellescape(expand('%:p:r') . '.html')<CR>
+nnoremap <silent> <leader>mh :<C-u>call <SID>MarpExport('', '.html')<CR>
