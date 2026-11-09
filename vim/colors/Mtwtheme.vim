@@ -15,7 +15,7 @@ hi TabLineFill term=bold ctermbg=black
 hi Comment ctermfg=darkgreen
 hi LineNr ctermfg=darkgray
 hi CursorColumn term=bold ctermfg=black ctermbg=darkgray
-hi CursorLine ctermfg=black ctermbg=brown
+hi CursorLine ctermfg=black ctermbg=blue
 hi CursorLineNr ctermfg=black ctermbg=darkgreen
 hi Conditional ctermfg=cyan
 hi Repeat ctermfg=cyan

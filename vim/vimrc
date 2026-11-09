@@ -1,0 +1,66 @@
+" Vim 専用の設定。Vim と Neovim で共通の設定は common.vim に書く。
+set encoding=utf-8
+scriptencoding utf-8
+
+set runtimepath^=$HOME/.config/vim
+
+" vi互換モード無効
+set nocompatible
+
+" ファイルタイプを自動判別し、対応するプラグインとインデント設定を有効化する。
+filetype plugin indent on
+
+syntax enable
+
+let mapleader =" "
+
+"-------------------------------------------------------------------
+"　プラグイン
+"-------------------------------------------------------------------
+call plug#begin()
+Plug 'preservim/nerdtree'
+Plug 'x-motemen/ghq'
+Plug 'junegunn/fzf'
+Plug 'aklt/plantuml-syntax'
+call plug#end()
+
+runtime common.vim
+
+colorscheme Mtwtheme
+
+" メッセージ表示欄を2行確保
+set cmdheight=2
+
+"ステータス行を常に表示
+set laststatus=2
+
+" ツールバーを非表示にする
+set guioptions-=T
+
+" yでコピーしたときにクリップボードに入る
+set guioptions+=a
+
+" メニューバーを非表示にする
+set guioptions-=m
+
+" 右スクロールバーを非表示にする
+set guioptions+=R
+
+" ヤンクでクリップボードにコピー
+set clipboard=unnamed,autoselect
+
+" auto reload .vimrc
+augroup source-vimrc
+        autocmd!
+        autocmd BufWritePost *vimrc,common.vim source $MYVIMRC | set foldmethod=marker
+        autocmd BufWritePost *gvimrc if has('gui_running') source $MYGVIMRC
+augroup END
+
+" ウィンドウの縦幅
+set lines=100
+
+" ウィンドウの横幅
+set columns=300
+
+" インサートモードから抜けると自動的にIMEをオフにする"
+set imdisable

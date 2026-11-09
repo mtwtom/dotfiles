@@ -72,6 +72,8 @@ nnoremap L <C-w>><CR>
 nnoremap K <C-w>-<CR>
 nnoremap J <C-w>+<CR>
 
+nnoremap <C-e> :NERDTreeToggle<CR>
+
 " C言語の括弧とクォーテーションの自動補完
 inoremap { {}<LEFT>
 inoremap [ []<LEFT>
@@ -115,5 +117,3 @@ nnoremap <C-n> :cn<CR>
 
 " Ctrl-p 前の検索結果へジャンプする "
 nnoremap <C-p> :cp<CR>
-
-nnoremap <C-e> :NERDTreeToggle<CR>
