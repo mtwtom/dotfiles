@@ -11,6 +11,12 @@ Remove-Item Alias:nv -Force -ErrorAction SilentlyContinue
 Set-Alias -Name nv -Value nvim
 Set-Alias -Name ai -Value claude
 
+# ls is a built-in alias of Get-ChildItem, and aliases win over functions, so remove it first.
+Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
+function ls { eza -la --icons @args }
+Remove-Item Alias:tree -Force -ErrorAction SilentlyContinue
+function tree { eza --tree --level=2 --icons @args }
+
 function ..  { Set-Location .. }
 function ... { Set-Location ../.. }
 function .... { Set-Location ../../.. }
