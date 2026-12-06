@@ -1,0 +1,7 @@
+# パスは配置先（~ からの相対パス）で書く。
+{{ if ne .chezmoi.os "windows" }}
+_vimrc
+OneDrive
+{{ else }}
+.vimrc
+{{ end }}

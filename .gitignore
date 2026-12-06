@@ -1,9 +1,2 @@
-# vim-plug installed plugins (nested git repositories)
-vim/plugged/
-
-# Local state and backups
-vim/.netrwhist
-vim/vimrc.bak
-
 # Contains local usernames and absolute paths
-vscode/settings.json
+extras/vscode/settings.json
