@@ -1,0 +1,6 @@
+# 改行コードは OS や core.autocrlf の設定によらず LF にそろえる。
+# chezmoi は作業ツリーのファイルをそのまま配置するため、配置先も LF になる。
+* text=auto eol=lf
+
+# バイナリは変換しない。
+*.bttpresetcompressed binary
