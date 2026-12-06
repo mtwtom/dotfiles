@@ -10,3 +10,8 @@ function prompt {
 
 # 2行プロンプトをPSReadLineの再描画で崩さないための指定
 Set-PSReadLineOption -ExtraPromptLineCount 1
+
+# zoxide: z / zi でディレクトリ移動（promptの定義より後で読み込む）
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { (zoxide init powershell | Out-String) })
+}
