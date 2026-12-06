@@ -1,0 +1,25 @@
+# アイコンの色だけを変える（ファイル名の色はそのまま）。
+# 色は名前ごとに指定する必要があるので、eza が vim / git のアイコンを付ける名前を列挙している。
+
+extensions:
+  vim: &vim {icon: {style: {foreground: "#019733"}}}
+  git: &git {icon: {style: {foreground: "#F05033"}}}
+
+filenames:
+  # vim
+  .vimrc: *vim
+  _vimrc: *vim
+  .gvimrc: *vim
+  _gvimrc: *vim
+  .viminfo: *vim
+  .ideavimrc: *vim
+  # git
+  .git: *git
+  .gitignore: *git
+  .gitignore_global: *git
+  .gitconfig: *git
+  .gitattributes: *git
+  .gitmodules: *git
+  .git-blame-ignore-revs: *git
+  .mailmap: *git
+  COMMIT_EDITMSG: *git
