@@ -2,6 +2,7 @@
 {{ if ne .chezmoi.os "windows" }}
 _vimrc
 OneDrive
+AppData
 {{ else }}
 .vimrc
 {{ end }}

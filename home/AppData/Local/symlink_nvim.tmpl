@@ -1,0 +1,2 @@
+{{- /* XDG_CONFIG_HOME が未設定の Windows では Neovim は %LOCALAPPDATA%\nvim を読むので、~/.config/nvim へのリンクにする。 */ -}}
+{{ joinPath .chezmoi.homeDir ".config" "nvim" }}
