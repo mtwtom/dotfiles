@@ -5,8 +5,10 @@ $WEZTERM = "$env:USERPROFILE\.config\wezterm"
 
 Set-Alias -Name g -Value git
 Set-Alias -Name v -Value vim
-# nv is a built-in read-only alias of New-Variable, so -Force is required
-Set-Alias -Name nv -Value nvim -Force
+# nv is a built-in alias of New-Variable. Windows PowerShell 5.1 defines it as AllScope,
+# which Set-Alias -Force cannot overwrite, so remove it first.
+Remove-Item Alias:nv -Force -ErrorAction SilentlyContinue
+Set-Alias -Name nv -Value nvim
 Set-Alias -Name ai -Value claude
 
 function ..  { Set-Location .. }

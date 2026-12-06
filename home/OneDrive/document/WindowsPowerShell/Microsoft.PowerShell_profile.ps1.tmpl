@@ -1,3 +1,5 @@
-# chezmoi が管理するローダー。本体は ~/.config/powershell にある。
-# OneDrive はシンボリックリンクをうまく同期できないため、.tmpl にして実ファイルとして配置している。
+# Loader managed by chezmoi. The real profile is in ~/.config/powershell.
+# This is a template so chezmoi writes a real file instead of a symlink,
+# because OneDrive does not sync symlinks well.
+# Keep this file ASCII only: Windows PowerShell 5.1 reads BOM-less files as ANSI.
 . "$HOME/.config/powershell/Microsoft.PowerShell_profile.ps1"
