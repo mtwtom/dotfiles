@@ -35,6 +35,11 @@ local keys = {
 	{ key = "l", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
 	{ key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
 	{ key = "j", mods = "LEADER", action = act.ActivatePaneDirection("Down") },
+	-- Paneサイズ変更 Ctrl + Alt + 矢印（境界を矢印の方向へ 2 セル動かす）
+	{ key = "LeftArrow", mods = "CTRL|ALT", action = act.AdjustPaneSize({ "Left", 2 }) },
+	{ key = "RightArrow", mods = "CTRL|ALT", action = act.AdjustPaneSize({ "Right", 2 }) },
+	{ key = "UpArrow", mods = "CTRL|ALT", action = act.AdjustPaneSize({ "Up", 2 }) },
+	{ key = "DownArrow", mods = "CTRL|ALT", action = act.AdjustPaneSize({ "Down", 2 }) },
 	-- Paneを閉じる
 	{ key = "q", mods = "LEADER", action = act({ CloseCurrentPane = { confirm = true } }) },
 
