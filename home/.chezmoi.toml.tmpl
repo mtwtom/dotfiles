@@ -1,6 +1,6 @@
 # chezmoi init で ~/.config/chezmoi/chezmoi.toml として生成される。
 # ghq の既定のルート (~/ghq) にクローンしたこのリポジトリをソースにする。
-sourceDir = {{ joinPath .chezmoi.homeDir "ghq/github.com/mtwtom/dotfiles" | quote }}
+sourceDir = "~/ghq/github.com/mtwtom/dotfiles"
 
 # テンプレート以外のファイルはソースへのシンボリックリンクとして配置する。
 # 配置先で編集しても、そのままリポジトリの変更になる。
