@@ -18,6 +18,8 @@ config.use_ime = true
 --}
 config.default_prog = {
 	"pwsh.exe",
+--	"-NoLogo",
+--	"-NoProfileLoadTime",
 	"-NoExit",
 }
 
