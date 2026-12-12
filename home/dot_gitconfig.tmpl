@@ -4,6 +4,9 @@
 	email = {{ .gitEmail }}
 [init]
 	defaultBranch = main
+# 分岐していたら勝手にマージせず止める（rebase か merge かはその都度選ぶ）
+[pull]
+	ff = only
 # .chezmoi.toml.tmpl の sourceDir（~/ghq/github.com/mtwtom/dotfiles）はこの場所が前提
 [ghq]
 	root = ~/ghq
