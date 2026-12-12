@@ -2,6 +2,8 @@
 [user]
 	name = {{ .gitName }}
 	email = {{ .gitEmail }}
+[init]
+	defaultBranch = main
 {{- if eq .chezmoi.os "windows" }}
 [credential]
 	helper = manager
