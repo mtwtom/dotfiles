@@ -145,8 +145,8 @@ local key_tables = {
 		{ key = "]", mods = "ALT", action = act.ScrollToPrompt(1) },
 		-- コマンドの入力領域(Inputゾーン)単位でカーソル移動
 		{ key = "[", mods = "NONE", action = act.CopyMode({ MoveBackwardZoneOfType = "Input" }) },
-		{ key = "]", mods = "NONE", action = act.CopyMode({ MoveBackwardZoneOfType = "Input" }) },
-		-- セマンティックゾーン洗濯モード開始(現在位置のゾーン全体を選択)
+		{ key = "]", mods = "NONE", action = act.CopyMode({ MoveForwardZoneOfType = "Input" }) },
+		-- セマンティックゾーン選択モード開始(現在位置のゾーン全体を選択)
 		{ key = "z", mods = "NONE", action = act.CopyMode({ SetSelectionMode = "SemanticZone" }) },
 		-- CopyMode中のペーストはモードを終了してからペースト
 		{
