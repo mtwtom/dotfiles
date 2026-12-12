@@ -5,12 +5,13 @@
 {{- if eq .chezmoi.os "windows" }}
 [credential]
 	helper = manager
+{{- end }}
+# git-lfs は Windows では Git for Windows に同梱、macOS / Linux では packages.yaml の brew で入れる
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-{{- end }}
 
 # PC ごとの設定（会社用のメールアドレスの切り替えなど）は管理外の ~/.gitconfig.local に書く。
 # 後に書いた設定が優先されるので、最後に読み込む。

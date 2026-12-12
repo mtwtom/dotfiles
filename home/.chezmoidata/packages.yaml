@@ -42,6 +42,8 @@ packages:
   # macOS / Linux
   brew:
     formulae:
+      # Windows では Git for Windows に同梱されている
+      - git-lfs
       - global
       - marp-cli
       - node
