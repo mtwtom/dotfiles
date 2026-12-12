@@ -1,0 +1,18 @@
+{{/* ~/.gitconfig。名前とメールは chezmoi init で入力した値（.chezmoi.toml.tmpl の [data]）。 */ -}}
+[user]
+	name = {{ .gitName }}
+	email = {{ .gitEmail }}
+{{- if eq .chezmoi.os "windows" }}
+[credential]
+	helper = manager
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+{{- end }}
+
+# PC ごとの設定（会社用のメールアドレスの切り替えなど）は管理外の ~/.gitconfig.local に書く。
+# 後に書いた設定が優先されるので、最後に読み込む。
+[include]
+	path = ~/.gitconfig.local

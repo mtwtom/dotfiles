@@ -13,3 +13,8 @@ mode = "symlink"
 command = "{{ if lookPath "pwsh" }}pwsh{{ else }}powershell{{ end }}"
 args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
 {{- end }}
+
+# テンプレートで使う値。公開リポジトリに書かないよう、初回の chezmoi init で入力する（2 回目以降は聞かれない）。
+[data]
+gitName = {{ promptStringOnce . "gitName" "Git user.name" | quote }}
+gitEmail = {{ promptStringOnce . "gitEmail" "Git user.email" | quote }}

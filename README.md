@@ -62,6 +62,26 @@ chezmoi apply
 
 Windows では `%LOCALAPPDATA%\nvim` も `~/.config/nvim` へのリンクとして配置するので、`XDG_CONFIG_HOME` を設定しなくても Neovim は同じ設定を読む。
 
+### Git の設定
+
+`home/dot_gitconfig.tmpl` を `~/.gitconfig` として配置する（テンプレートなのでシンボリックリンクではなくコピー）。
+
+- `user.name` / `user.email` は公開リポジトリに書かず、初回の `chezmoi init` で入力する。値は `~/.config/chezmoi/chezmoi.toml` の `[data]` に保存され、2 回目以降は聞かれない。変えるときはそのファイルを直して `chezmoi apply` する。
+- `git config --global` で変えた内容は `chezmoi apply` で元に戻るので、全 PC 共通の設定はテンプレートに書く。
+- PC ごとの設定は管理外の `~/.gitconfig.local` に書く（`~/.gitconfig` の最後で読み込む）。会社のリポジトリだけメールアドレスを変える例:
+
+  ```ini
+  # ~/.gitconfig.local
+  [includeIf "gitdir:~/ghq/github.com/<会社の org>/"]
+  	path = ~/.gitconfig.work
+  ```
+
+  ```ini
+  # ~/.gitconfig.work
+  [user]
+  	email = <会社のメールアドレス>
+  ```
+
 ### PowerToys Keyboard Manager（Windows）
 
 `home/AppData/Local/Microsoft/PowerToys/Keyboard Manager/` の 2 ファイルを `%LOCALAPPDATA%\Microsoft\PowerToys\Keyboard Manager\` に配置する。
