@@ -56,7 +56,8 @@ require("lazy").setup({
 vim.cmd.source(common)
 
 -- ここから Neovim 専用の設定。
-vim.o.clipboard = "unnamed"
+-- unnamed は Linux では PRIMARY（選択範囲）になるので、どの OS でもクリップボードになる unnamedplus にする。
+vim.o.clipboard = "unnamedplus"
 
 vim.keymap.set("n", "<C-e>", function()
 	Snacks.explorer()
