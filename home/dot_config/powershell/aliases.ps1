@@ -1,4 +1,4 @@
-$CONFIG = "$env:USERPROFILE\.config"
+﻿$CONFIG = "$env:USERPROFILE\.config"
 $ONEDRIVE = "$env:USERPROFILE\OneDrive"
 $VIMRC = "$env:USERPROFILE\.config\vim"
 $WEZTERM = "$env:USERPROFILE\.config\wezterm"

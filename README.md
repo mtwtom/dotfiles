@@ -150,7 +150,7 @@ dotfiles/
 ### 注意
 
 - Windows で scoop 以外（winget など）で同じツールを入れていると、二重にインストールされる。scoop に統一する。
-- `.ps1` のスクリプトは ASCII のみで書く（Windows PowerShell 5.1 は BOM なしのファイルを ANSI コードページで読むため）。
+- `.ps1` のスクリプトは ASCII のみで書く（Windows PowerShell 5.1 は BOM なしのファイルを ANSI コードページで読むため）。日本語のコメントがある `home/dot_config/powershell/` の `.ps1` は BOM 付きの UTF-8 で保存する（BOM がないと 5.1 では構文エラーになり、プロファイルが読み込まれない）。CI の PSScriptAnalyzer が BOM のない `.ps1` を検出する。
 - `home/.chezmoi.toml.tmpl` を変更したら `chezmoi init` を実行し直す（`.ps1` を実行する PowerShell の設定もここにある）。
 
 ## ライセンス

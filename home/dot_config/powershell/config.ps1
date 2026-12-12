@@ -1,4 +1,4 @@
-$OutputEncoding = [System.Text.UTF8Encoding]::new()
+﻿$OutputEncoding = [System.Text.UTF8Encoding]::new()
 [Console]::InputEncoding = [System.Text.UTF8Encoding]::new()
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
 

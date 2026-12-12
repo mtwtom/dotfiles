@@ -11,8 +11,6 @@
         'PSAvoidGlobalVars'
         # aliases.ps1 の $CONFIG などはシェルで手で使う変数
         'PSUseDeclaredVarsMoreThanAssignments'
-        # pwsh 用のファイルは .gitattributes で BOM なし UTF-8 (LF) にそろえている
-        'PSUseBOMForUnicodeEncodedFile'
         # 関数名の複数形（Install-Packages など）は許す
         'PSUseSingularNouns'
     )
