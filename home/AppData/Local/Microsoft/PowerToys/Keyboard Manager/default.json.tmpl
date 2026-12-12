@@ -1,0 +1,102 @@
+{{- /*
+  PowerToys Keyboard Manager のリマップ設定。chezmoi apply でテンプレートのコメントを除いた JSON を配置する。
+  キーは仮想キーコード（10 進）を ; でつないだもの。
+    162 = 左 Ctrl / 164 = 左 Alt / 65〜90 = A〜Z
+  設定画面で変えた内容はこのファイルには戻らないので、手で反映する（README を参照）。
+*/ -}}
+{
+  "remapKeys": {
+    "inProcess": []
+  },
+  "remapKeysToText": {
+    "inProcess": []
+  },
+  "remapShortcuts": {
+    "global": [
+      {{- /* Ctrl+無変換 → 半角/全角 */}}
+      {
+        "originalKeys": "162;29",
+        "exactMatch": false,
+        "newRemapKeys": "244"
+      },
+      {{- /* Ctrl+D → Delete */}}
+      {
+        "originalKeys": "162;68",
+        "exactMatch": false,
+        "newRemapKeys": "46"
+      },
+      {{- /* Ctrl+H → Backspace */}}
+      {
+        "originalKeys": "162;72",
+        "exactMatch": false,
+        "newRemapKeys": "8"
+      },
+      {{- /* Ctrl+M → Enter */}}
+      {
+        "originalKeys": "162;77",
+        "exactMatch": false,
+        "newRemapKeys": "13"
+      },
+      {{- /* Ctrl+Q → Alt+F4 */}}
+      {
+        "originalKeys": "162;81",
+        "exactMatch": false,
+        "operationType": 0,
+        "newRemapKeys": "164;115"
+      },
+      {{- /* Ctrl+Alt+A → Home */}}
+      {
+        "originalKeys": "162;164;65",
+        "exactMatch": false,
+        "newRemapKeys": "36"
+      },
+      {{- /* Ctrl+Alt+E → End */}}
+      {
+        "originalKeys": "162;164;69",
+        "exactMatch": false,
+        "newRemapKeys": "35"
+      },
+      {{- /* Ctrl+Alt+H → ← */}}
+      {
+        "originalKeys": "162;164;72",
+        "exactMatch": false,
+        "newRemapKeys": "37"
+      },
+      {{- /* Ctrl+Alt+J → ↓ */}}
+      {
+        "originalKeys": "162;164;74",
+        "exactMatch": false,
+        "newRemapKeys": "40"
+      },
+      {{- /* Ctrl+Alt+K → ↑ */}}
+      {
+        "originalKeys": "162;164;75",
+        "exactMatch": false,
+        "newRemapKeys": "38"
+      },
+      {{- /* Ctrl+Alt+L → → */}}
+      {
+        "originalKeys": "162;164;76",
+        "exactMatch": false,
+        "newRemapKeys": "39"
+      },
+      {{- /* Ctrl+Alt+N → PageDown */}}
+      {
+        "originalKeys": "162;164;78",
+        "exactMatch": false,
+        "newRemapKeys": "34"
+      },
+      {{- /* Ctrl+Alt+P → PageUp */}}
+      {
+        "originalKeys": "162;164;80",
+        "exactMatch": false,
+        "newRemapKeys": "33"
+      }
+    ],
+    "appSpecific": []
+  },
+  "remapShortcutsToText": {
+    "global": [],
+    "appSpecific": []
+  }
+}

@@ -62,6 +62,20 @@ chezmoi apply
 
 Windows では `%LOCALAPPDATA%\nvim` も `~/.config/nvim` へのリンクとして配置するので、`XDG_CONFIG_HOME` を設定しなくても Neovim は同じ設定を読む。
 
+### PowerToys Keyboard Manager（Windows）
+
+`home/AppData/Local/Microsoft/PowerToys/Keyboard Manager/` の 2 ファイルを `%LOCALAPPDATA%\Microsoft\PowerToys\Keyboard Manager\` に配置する。
+
+- `default.json.tmpl` — Keyboard Manager のエンジンが読むリマップ設定。各リマップの意味を chezmoi テンプレートのコメント（`{{/* */}}`）で書いてある。JSON はコメントを書けないので、テンプレートにして配置時にコメントを取り除いている。
+- `editorSettings.json` — 設定画面（エディタ）が読み書きする設定。シンボリックリンクとして配置する。
+
+`default.json` はテンプレートなのでリンクではなくコピーとして配置される。リマップを変えるときは次のどちらかにする。
+
+- `default.json.tmpl` を直して `chezmoi apply` する。`editorSettings.json` は古いままなので、設定画面で保存すると `default.json` が古い内容で上書きされる。設定画面でも同じ変更をしておく。
+- 設定画面で変えてから、`chezmoi diff` で出た差分を `default.json.tmpl` に手で写す（`editorSettings.json` はリンクなのでそのままリポジトリに反映される）。写さずに `chezmoi apply` すると、`default.json` がテンプレートの内容に戻る。
+
+新しい PC では PowerToys を入れてから `chezmoi apply` し、反映されなければ PowerToys を再起動する。
+
 ## CLI ツールの管理
 
 インストールする CLI ツールは `home/.chezmoidata/packages.yaml` の 1 ファイルで管理する。

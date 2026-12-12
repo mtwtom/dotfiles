@@ -1,0 +1,338 @@
+{
+  "ShortcutSettingsDictionary": {
+    "e6787748-8f71-4773-8e76-b810a25d1dc4": {
+      "Id": "e6787748-8f71-4773-8e76-b810a25d1dc4",
+      "Shortcut": {
+        "OriginalKeys": "162;29",
+        "TargetKeys": "244",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "71651bf1-8735-4aa2-bd6c-f414a89da54b": {
+      "Id": "71651bf1-8735-4aa2-bd6c-f414a89da54b",
+      "Shortcut": {
+        "OriginalKeys": "162;68",
+        "TargetKeys": "46",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "f88defae-c192-4de7-84f9-419a25acfb9c": {
+      "Id": "f88defae-c192-4de7-84f9-419a25acfb9c",
+      "Shortcut": {
+        "OriginalKeys": "162;72",
+        "TargetKeys": "8",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "e0ca7e17-4024-4410-985f-c9130c5a707e": {
+      "Id": "e0ca7e17-4024-4410-985f-c9130c5a707e",
+      "Shortcut": {
+        "OriginalKeys": "162;77",
+        "TargetKeys": "13",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4": {
+      "Id": "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4",
+      "Shortcut": {
+        "OriginalKeys": "162;81",
+        "TargetKeys": "164;115",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "14287d48-af41-4b1b-9649-9cdfd38bd80b": {
+      "Id": "14287d48-af41-4b1b-9649-9cdfd38bd80b",
+      "Shortcut": {
+        "OriginalKeys": "162;164;65",
+        "TargetKeys": "36",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "a002cc06-d15e-4454-a8dc-7cca445c583d": {
+      "Id": "a002cc06-d15e-4454-a8dc-7cca445c583d",
+      "Shortcut": {
+        "OriginalKeys": "162;164;69",
+        "TargetKeys": "35",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "087c52e6-bbd1-498d-bf6e-353e685a4588": {
+      "Id": "087c52e6-bbd1-498d-bf6e-353e685a4588",
+      "Shortcut": {
+        "OriginalKeys": "162;164;72",
+        "TargetKeys": "37",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "6b371cca-c60d-43e7-b89d-e102e170b5bb": {
+      "Id": "6b371cca-c60d-43e7-b89d-e102e170b5bb",
+      "Shortcut": {
+        "OriginalKeys": "162;164;74",
+        "TargetKeys": "40",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "9ac9f3c7-1214-4856-858f-75e9151eaff7": {
+      "Id": "9ac9f3c7-1214-4856-858f-75e9151eaff7",
+      "Shortcut": {
+        "OriginalKeys": "162;164;75",
+        "TargetKeys": "38",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "8fb28577-5355-4073-bbfe-0075b9b4368d": {
+      "Id": "8fb28577-5355-4073-bbfe-0075b9b4368d",
+      "Shortcut": {
+        "OriginalKeys": "162;164;76",
+        "TargetKeys": "39",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0": {
+      "Id": "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0",
+      "Shortcut": {
+        "OriginalKeys": "162;164;78",
+        "TargetKeys": "34",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "ac7c099e-3258-49a8-9d2f-6379e0f50e56": {
+      "Id": "ac7c099e-3258-49a8-9d2f-6379e0f50e56",
+      "Shortcut": {
+        "OriginalKeys": "162;164;80",
+        "TargetKeys": "33",
+        "TargetApp": "",
+        "OperationType": 0,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 0,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    }
+  },
+  "ProfileDictionary": {
+    "default": [
+      "e6787748-8f71-4773-8e76-b810a25d1dc4",
+      "71651bf1-8735-4aa2-bd6c-f414a89da54b",
+      "f88defae-c192-4de7-84f9-419a25acfb9c",
+      "e0ca7e17-4024-4410-985f-c9130c5a707e",
+      "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4",
+      "14287d48-af41-4b1b-9649-9cdfd38bd80b",
+      "a002cc06-d15e-4454-a8dc-7cca445c583d",
+      "087c52e6-bbd1-498d-bf6e-353e685a4588",
+      "6b371cca-c60d-43e7-b89d-e102e170b5bb",
+      "9ac9f3c7-1214-4856-858f-75e9151eaff7",
+      "8fb28577-5355-4073-bbfe-0075b9b4368d",
+      "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0",
+      "ac7c099e-3258-49a8-9d2f-6379e0f50e56"
+    ]
+  },
+  "ShortcutsByOperationType": {
+    "RemapShortcut": [
+      "e6787748-8f71-4773-8e76-b810a25d1dc4",
+      "71651bf1-8735-4aa2-bd6c-f414a89da54b",
+      "f88defae-c192-4de7-84f9-419a25acfb9c",
+      "e0ca7e17-4024-4410-985f-c9130c5a707e",
+      "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4",
+      "14287d48-af41-4b1b-9649-9cdfd38bd80b",
+      "a002cc06-d15e-4454-a8dc-7cca445c583d",
+      "087c52e6-bbd1-498d-bf6e-353e685a4588",
+      "6b371cca-c60d-43e7-b89d-e102e170b5bb",
+      "9ac9f3c7-1214-4856-858f-75e9151eaff7",
+      "8fb28577-5355-4073-bbfe-0075b9b4368d",
+      "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0",
+      "ac7c099e-3258-49a8-9d2f-6379e0f50e56"
+    ]
+  },
+  "ActiveProfile": "default"
+}
