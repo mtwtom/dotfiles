@@ -144,7 +144,10 @@ augroup MyXML
 augroup END
 
 " grepで自動的にquickfix-windowを開く
-autocmd QuickFixCmdPost *grep* cwindow
+augroup grep_cwindow
+	autocmd!
+	autocmd QuickFixCmdPost *grep* cwindow
+augroup END
 
 "---------------------------------------------------------------
 " 永続的Undoを有効にする"
@@ -197,8 +200,11 @@ set tags=./tags;,tags;
 " -----------------------------
 " PlantUMLでPNG/SVG生成キーバインド
 " -----------------------------
-autocmd FileType plantuml nnoremap <buffer> <F1> :PumlPng<CR>
-autocmd FileType plantuml nnoremap <buffer> <F2> :PumlSvg<CR>
+augroup plantuml_keymap
+  autocmd!
+  autocmd FileType plantuml nnoremap <buffer> <F1> :PumlPng<CR>
+  autocmd FileType plantuml nnoremap <buffer> <F2> :PumlSvg<CR>
+augroup END
 
 " -----------------------------
 " PlantUML :make → 生成 → 自動で開く（Windows向け）
