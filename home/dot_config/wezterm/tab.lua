@@ -1,9 +1,6 @@
 local wezterm = require("wezterm")
 local module = {}
 
--- Custom tab titles (tab_id -> string or nil)
-module.custom_title = {}
-
 -- =============================================================================
 -- 定数
 -- =============================================================================
@@ -162,10 +159,9 @@ function module.apply_to_config(config)
 		local edge_background = "transparent"
 		local edge_foreground = background
 
-		-- タイトルテキスト（カスタム > tab_title > pane_title > process_name）
-		local custom = module.custom_title[tab.tab_id]
-		  or ((tab.tab_title and tab.tab_title ~= "") and tab.tab_title or nil)
-		
+		-- タイトルテキスト（tab_title > pane_title > process_name）
+		local custom = (tab.tab_title and tab.tab_title ~= "") and tab.tab_title or nil
+
 		local title_text = custom
 		  or ((pane_title ~= "") and pane_title or nil)
 		  or ((process_name ~= "") and process_name or nil)

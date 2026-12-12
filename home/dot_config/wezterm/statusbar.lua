@@ -5,9 +5,10 @@ local module = {}
 -- 定数
 -- =============================================================================
 
+-- キーはアクティブな key_table の名前（keymaps.lua の key_tables）。
 local WORKSPACE_COLORS = {
   default = "#4b47e3",
-  setting_mode = "#39FF14",
+  copy_mode = "#39FF14",
 }
 
 -- 前回の色を記録（不要な更新を避けるため）
