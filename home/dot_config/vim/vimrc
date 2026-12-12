@@ -19,7 +19,6 @@ let mapleader =" "
 "-------------------------------------------------------------------
 call plug#begin()
 Plug 'preservim/nerdtree'
-Plug 'x-motemen/ghq'
 Plug 'junegunn/fzf'
 Plug 'aklt/plantuml-syntax'
 call plug#end()
