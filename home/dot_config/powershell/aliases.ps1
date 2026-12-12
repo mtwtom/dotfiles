@@ -66,7 +66,8 @@ Set-PSReadLineKeyHandler -Chord 'Ctrl+r' -ScriptBlock {
 	Invoke-HistoryFzf
 }
 
-function fd {
+# fzf でサブディレクトリを選んで移動する（fd.exe と名前がぶつからないよう fcd）
+function fcd {
 	$dir = Get-ChildItem -Directory -Recurse -ErrorAction SilentlyContinue |
 			Select-Object -ExpandProperty FullName |
 			fzf
