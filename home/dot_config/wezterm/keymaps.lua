@@ -1,4 +1,4 @@
-local wezterm = require ("wezterm")
+local wezterm = require("wezterm")
 local act = wezterm.action
 
 local module = {}
@@ -22,8 +22,8 @@ local keys = {
 	{ key = "8", mods = "CTRL", action = act.ActivateTab(7) },
 	{ key = "9", mods = "CTRL", action = act.ActivateTab(-1) },
 	-- Tab新規作成
-	{ key = "t", mods = "SHIFT|CTRL", action = act({ SpawnTab = "CurrentPaneDomain"}) },
-	{ key = "t", mods = "LEADER", action = act({ SpawnTab = "CurrentPaneDomain"}) },
+	{ key = "t", mods = "SHIFT|CTRL", action = act({ SpawnTab = "CurrentPaneDomain" }) },
+	{ key = "t", mods = "LEADER", action = act({ SpawnTab = "CurrentPaneDomain" }) },
 	-- Tabを閉じる（Ctrl+W はシェルや Vim の単語削除と被るので LEADER にする）
 	{ key = "w", mods = "LEADER", action = act({ CloseCurrentTab = { confirm = true } }) },
 
@@ -91,7 +91,7 @@ local key_tables = {
 		{ key = "c", mods = "CTRL", action = act.Multiple({ "ScrollToBottom", { CopyMode = "Close" } }) },
 		{ key = "q", mods = "NONE", action = act.Multiple({ "ScrollToBottom", { CopyMode = "Close" } }) },
 		{ key = "Escape", mods = "NONE", action = act.Multiple({ "ScrollToBottom", { CopyMode = "Close" } }) },
-		
+
 		-- Vim風のキーバインド
 		{ key = "h", mods = "NONE", action = act.CopyMode("MoveLeft") },
 		{ key = "j", mods = "NONE", action = act.CopyMode("MoveDown") },

@@ -6,50 +6,50 @@ local module = {}
 -- =============================================================================
 
 local TAB_COLORS = {
-	foreground_inactive	= "#FFFFFF",
-	background_inactive	= "#999999",
-	foreground_active	= "#FFFFFF",
-	background_active	= "#3b47e3",
+	foreground_inactive = "#FFFFFF",
+	background_inactive = "#999999",
+	foreground_active = "#FFFFFF",
+	background_active = "#3b47e3",
 }
 
 local ICONS = {
--- https://wezterm.org/config/lua/wezterm/nerdfonts.html
+	-- https://wezterm.org/config/lua/wezterm/nerdfonts.html
 	-- Nerd Fonts に Claude のロゴが無いため、近い形の U+273B で代用
-	claude		= "\u{273B}",
-	nvim		= wezterm.nerdfonts.custom_neovim,
-	vim			= wezterm.nerdfonts.dev_vim,
-	lazygit		= wezterm.nerdfonts.oct_git_compare,
-	git			= wezterm.nerdfonts.fa_git,
-	pwsh		= wezterm.nerdfonts.cod_terminal_powershell,
-	powershell	= wezterm.nerdfonts.cod_terminal_powershell,
-	cmd			= wezterm.nerdfonts.cod_terminal_cmd,
-	python		= wezterm.nerdfonts.dev_python,
-	node		= wezterm.nerdfonts.mdi_hexagon,
-	docker		= wezterm.nerdfonts.linux_docker,
-	code		= wezterm.nerdfonts.cod_vscode,
-	wsl			= wezterm.nerdfonts.cod_terminal_linux,
-	ubuntu		= wezterm.nerdfonts.cod_terminal_linux,
+	claude = "\u{273B}",
+	nvim = wezterm.nerdfonts.custom_neovim,
+	vim = wezterm.nerdfonts.dev_vim,
+	lazygit = wezterm.nerdfonts.oct_git_compare,
+	git = wezterm.nerdfonts.fa_git,
+	pwsh = wezterm.nerdfonts.cod_terminal_powershell,
+	powershell = wezterm.nerdfonts.cod_terminal_powershell,
+	cmd = wezterm.nerdfonts.cod_terminal_cmd,
+	python = wezterm.nerdfonts.dev_python,
+	node = wezterm.nerdfonts.mdi_hexagon,
+	docker = wezterm.nerdfonts.linux_docker,
+	code = wezterm.nerdfonts.cod_vscode,
+	wsl = wezterm.nerdfonts.cod_terminal_linux,
+	ubuntu = wezterm.nerdfonts.cod_terminal_linux,
 
-	fallback	= wezterm.nerdfonts.fa_terminal,
+	fallback = wezterm.nerdfonts.fa_terminal,
 }
 
 local ICON_COLORS = {
-	claude		= "#D97757",
-	nvim		= "#57A143",
-	vim			= "#069700",
-	lazygit		= "#eb4d28",
-	git			= "#eb4d28",
-	pwsh		= "#57A143",
-	powershell	= "#57A143",
-	cmd			= "#57A143",
-	python		= "#57A143",
-	node		= "#57A143",
-	docker		= "#57A143",
-	code		= "#22a6f2",
-	wsl			= "#df4e1c",
-	ubuntu		= "#df4e1c",
+	claude = "#D97757",
+	nvim = "#57A143",
+	vim = "#069700",
+	lazygit = "#eb4d28",
+	git = "#eb4d28",
+	pwsh = "#57A143",
+	powershell = "#57A143",
+	cmd = "#57A143",
+	python = "#57A143",
+	node = "#57A143",
+	docker = "#57A143",
+	code = "#22a6f2",
+	wsl = "#df4e1c",
+	ubuntu = "#df4e1c",
 
-	fallback	= "#C0C0C0",
+	fallback = "#C0C0C0",
 }
 
 -- =============================================================================
@@ -110,7 +110,8 @@ local function get_icon_and_color(process_name, pane_title, domain_name)
 		return ICONS.lazygit, ICON_COLORS.lazygit
 	end
 
-	if domain:find("wsl", 1, true)
+	if
+		domain:find("wsl", 1, true)
 		or domain:find("ubuntu", 1, true)
 		or title:find("ubuntu", 1, true)
 		or title:find("wsl", 1, true)
@@ -139,7 +140,7 @@ function module.apply_to_config(config)
 	config.tab_max_width = 20
 	config.colors = {
 		tab_bar = {
-			background = "transparent"
+			background = "transparent",
 		},
 	}
 
@@ -163,16 +164,16 @@ function module.apply_to_config(config)
 		local custom = (tab.tab_title and tab.tab_title ~= "") and tab.tab_title or nil
 
 		local title_text = custom
-		  or ((pane_title ~= "") and pane_title or nil)
-		  or ((process_name ~= "") and process_name or nil)
-		  or "-"
-		
+			or ((pane_title ~= "") and pane_title or nil)
+			or ((process_name ~= "") and process_name or nil)
+			or "-"
+
 		-- アイコン
 		local icon, icon_color = get_icon_and_color(process_name, pane_title, pane.domain_name)
-		
+
 		-- タイトルの整形（アイコン分ちょい引く）
 		local title = " " .. wezterm.truncate_right(title_text, max_width - 7) .. " "
-		
+
 		return {
 			{ Background = { Color = edge_background } },
 			{ Text = " " },
