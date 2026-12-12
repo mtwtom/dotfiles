@@ -62,6 +62,3 @@ augroup END
 if has('gui_running')
 	set lines=100 columns=300
 endif
-
-" インサートモードから抜けると自動的にIMEをオフにする"
-set imdisable
