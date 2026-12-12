@@ -5,3 +5,11 @@ sourceDir = "~/ghq/github.com/mtwtom/dotfiles"
 # テンプレート以外のファイルはソースへのシンボリックリンクとして配置する。
 # 配置先で編集しても、そのままリポジトリの変更になる。
 mode = "symlink"
+
+{{ if eq .chezmoi.os "windows" -}}
+# .chezmoiscripts の .ps1 を実行する PowerShell。プロファイルを読まず、実行ポリシーにも左右されないようにする。
+# pwsh がなければ Windows PowerShell 5.1 を使う（init 時点で判定する）。
+[interpreters.ps1]
+command = "{{ if lookPath "pwsh" }}pwsh{{ else }}powershell{{ end }}"
+args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
+{{- end }}

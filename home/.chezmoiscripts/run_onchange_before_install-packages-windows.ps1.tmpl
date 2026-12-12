@@ -1,0 +1,81 @@
+{{ if eq .chezmoi.os "windows" -}}
+# Installs the packages listed in .chezmoidata/packages.yaml with scoop.
+# Asks y/N for each package that is not installed yet (Enter = No = skip).
+# Re-run by chezmoi apply whenever the rendered list changes (run_onchange_).
+# Keep this file ASCII-only: Windows PowerShell 5.1 reads BOM-less files as the ANSI code page.
+$ErrorActionPreference = 'Stop'
+
+if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+    throw 'scoop not found. Run install.ps1 in the dotfiles repository first.'
+}
+
+$buckets = @(
+{{- range .packages.scoop.buckets }}
+    '{{ . }}'
+{{- end }}
+)
+$apps = @(
+{{- range .packages.common }}
+    '{{ . }}'
+{{- end }}
+{{- range .packages.scoop.apps }}
+    '{{ . }}'
+{{- end }}
+)
+
+function Get-InstalledApps {
+    @(scoop list 6>$null | ForEach-Object { $_.Name })
+}
+
+function Confirm-Install($app) {
+    while ($true) {
+        $answer = (Read-Host "Install ${app}? [y/N]").Trim().ToLower()
+        switch ($answer) {
+            { $_ -in 'y', 'yes' } { return $true }
+            { $_ -in '', 'n', 'no' } { return $false }
+            default { Write-Host 'Please answer y or n.' }
+        }
+    }
+}
+
+# "bucket/app" is listed as "app".
+$installed = Get-InstalledApps
+$missing = @($apps | Where-Object { ($_ -split '/')[-1] -notin $installed })
+if ($missing.Count -eq 0) {
+    Write-Host 'scoop: all packages are already installed.'
+    exit 0
+}
+
+if ([Console]::IsInputRedirected) {
+    Write-Warning "scoop: not an interactive terminal, skipped: $($missing -join ', ')"
+    exit 0
+}
+
+$knownBuckets = @(scoop bucket list | ForEach-Object { $_.Name })
+foreach ($bucket in $buckets) {
+    if ($bucket -notin $knownBuckets) {
+        scoop bucket add $bucket
+    }
+}
+
+Write-Host "scoop: $($missing.Count) package(s) not installed."
+$failed = @()
+$skipped = @()
+foreach ($app in $missing) {
+    if (-not (Confirm-Install $app)) {
+        $skipped += $app
+        continue
+    }
+    scoop install $app
+    if (($app -split '/')[-1] -notin (Get-InstalledApps)) {
+        $failed += $app
+    }
+}
+
+if ($skipped.Count -gt 0) {
+    Write-Host "scoop: skipped: $($skipped -join ', ')"
+}
+if ($failed.Count -gt 0) {
+    throw "scoop: failed to install: $($failed -join ', ')"
+}
+{{ end -}}

@@ -6,18 +6,24 @@
 
 - `home/` — chezmoi のソース（`.chezmoiroot` で指定）。`~` に配置される。
 - `extras/` — 手動で導入するもの（AutoHotKey、BetterTouchTool、VS Code テーマ）。
+- `install.ps1` / `install.sh` — 新しい PC で最初に 1 回だけ実行するブートストラップスクリプト（「セットアップ」を参照）。
 
 ## セットアップ
 
-### 1. 前提ツールを入れる
+### 1. ブートストラップスクリプトを実行する
 
-```powershell
-winget install twpayne.chezmoi Git.Git
-# 設定ファイルが前提にしているツール（必要なものだけ）
-winget install eza-community.eza ajeetdsouza.zoxide Neovim.Neovim wez.wezterm
-```
+パッケージマネージャー・git・chezmoi を入れ、このリポジトリをクローンして `chezmoi init --apply` まで行う。
+CLI ツールは `chezmoi apply` のときに `home/.chezmoiscripts/` のスクリプトが入れる（一覧は `home/.chezmoidata/packages.yaml`）。
 
-WezTerm のアイコン表示には Symbols Nerd Font Mono も入れておく。
+| OS | パッケージマネージャー | コマンド |
+| --- | --- | --- |
+| Windows | scoop | `irm https://raw.githubusercontent.com/mtwtom/dotfiles/main/install.ps1 \| iex` |
+| macOS / Linux | Homebrew | `bash -c "$(curl -fsSL https://raw.githubusercontent.com/mtwtom/dotfiles/main/install.sh)"` |
+
+- Windows では管理者ではない PowerShell で実行する（scoop は既定で管理者での実行を拒否する）。先に下の「2.」で開発者モードを ON にしておく。
+- Linux では Homebrew の前提パッケージを apt / dnf で入れるので sudo のパスワードを聞かれる。WezTerm とフォントは Linux では入らないので、ディストリビューションのパッケージなどで入れる。
+
+ツールの追加・削除は「[CLI ツールの管理](#cli-ツールの管理)」を参照。
 
 ### 2. シンボリックリンクを作れるようにする（Windows）
 
@@ -27,7 +33,9 @@ Windows の既定では一般ユーザーがシンボリックリンクを作れ
 - 設定 → システム → 開発者向け → 開発者モード を ON にする（推奨）
 - 管理者権限の PowerShell で `chezmoi apply` を実行する
 
-### 3. クローンして適用する
+### 3. 手動でクローンして適用する場合
+
+ブートストラップスクリプトを使わない場合は、scoop / Homebrew で git と chezmoi を入れてから次を実行する。
 
 ```sh
 ghq get mtwtom/dotfiles
@@ -53,3 +61,57 @@ chezmoi apply
 他の PC の変更を取り込むときは、このリポジトリで `git pull` してから `chezmoi apply` する（追加されたファイルを配置するため）。
 
 Windows では `%LOCALAPPDATA%\nvim` も `~/.config/nvim` へのリンクとして配置するので、`XDG_CONFIG_HOME` を設定しなくても Neovim は同じ設定を読む。
+
+## CLI ツールの管理
+
+インストールする CLI ツールは `home/.chezmoidata/packages.yaml` の 1 ファイルで管理する。
+パッケージマネージャーは Windows が scoop、macOS / Linux が Homebrew。
+
+```
+dotfiles/
+├── install.ps1 / install.sh          … 新しい PC で最初の 1 回だけ実行（git と chezmoi だけ入れる）
+└── home/
+    ├── .chezmoidata/
+    │   └── packages.yaml             … インストールするものの一覧（ここだけ編集する）
+    └── .chezmoiscripts/
+        ├── run_onchange_before_install-packages-windows.ps1.tmpl  … 一覧を読んで scoop で入れる
+        └── run_onchange_before_install-packages-unix.sh.tmpl      … 一覧を読んで brew で入れる
+```
+
+- `.chezmoidata/` と `.chezmoiscripts/` は chezmoi の特別なディレクトリで、`~` には配置されない。
+- スクリプトは `run_onchange_` なので、描画結果（= パッケージ一覧）が変わったときだけ `chezmoi apply` で再実行される。
+- 入っていないツールごとに `Install <名前>? [y/N]` と聞かれる。`y` でインストール、`n` か Enter でスキップして次のツールに進む。すでに入っているツールは聞かれない。
+- スキップしたツールは、次に一覧が変わるまで聞かれない（chezmoi はスクリプトが実行済みだと記録するため）。後から入れたいときは `scoop install <名前>` / `brew install <名前>` で直接入れるか、`chezmoi state delete-bucket --bucket=entryState` で記録を消して `chezmoi apply` する。
+- ターミナルがない環境（パイプ経由など）で実行したときは、何も入れずにスキップする。
+- 各スクリプトは対象外の OS では空になり、実行されない。
+
+### packages.yaml の書き方
+
+| キー | 対象 OS | 書くもの |
+| --- | --- | --- |
+| `common` | すべて | scoop と Homebrew でパッケージ名が同じもの（git、neovim、eza など） |
+| `scoop.buckets` | Windows | 追加する scoop の bucket（extras、nerd-fonts など） |
+| `scoop.apps` | Windows | Windows だけで使うもの、または scoop での名前が違うもの（nodejs など）。bucket を明示するときは `bucket/app` と書く |
+| `brew.formulae` | macOS / Linux | Homebrew での名前が違うもの（node、marp-cli など） |
+| `brew.casks` | macOS のみ | GUI アプリやフォント（Linux の Homebrew では cask は使えない） |
+
+### ツールを追加する
+
+1. パッケージ名を調べる（`scoop search <名前>` / `brew search <名前>`）。
+2. `packages.yaml` に追加する。
+   - 両方で同じ名前なら `common` に書く。
+   - 名前が違う、または片方の OS だけで使うなら、`scoop.apps` / `brew.formulae` / `brew.casks` にそれぞれ書く。
+   - scoop で main 以外の bucket が必要なら、`scoop.buckets` にも追加する。
+3. `chezmoi apply` を実行し、追加したツールの確認に `y` と答えてインストールする。
+4. コミットして push する。他の PC では `git pull` してから `chezmoi apply` すると同じツールが入る。
+
+### ツールを削除する
+
+`packages.yaml` から消してもアンインストールはされない（`scoop uninstall <名前>` / `brew uninstall <名前>` で手動で消す）。
+一覧から消しておくと、新しい PC には入らなくなる。
+
+### 注意
+
+- Windows で scoop 以外（winget など）で同じツールを入れていると、二重にインストールされる。scoop に統一する。
+- `.ps1` のスクリプトは ASCII のみで書く（Windows PowerShell 5.1 は BOM なしのファイルを ANSI コードページで読むため）。
+- `home/.chezmoi.toml.tmpl` を変更したら `chezmoi init` を実行し直す（`.ps1` を実行する PowerShell の設定もここにある）。
