@@ -152,8 +152,15 @@ augroup END
 "---------------------------------------------------------------
 " 永続的Undoを有効にする"
 "---------------------------------------------------------------
+" Neovim は既定の undodir (stdpath('state')/undo) を自動で作るので、Vim だけ場所を決める。
+" Vim は undodir が無いと黙って保存しないので、先に作っておく。
 if has('persistent_undo')
-  set undodir=~/.vim/undo
+  if !has('nvim')
+    set undodir=~/.vim/undo
+    if !isdirectory(expand(&undodir))
+      call mkdir(expand(&undodir), 'p')
+    endif
+  endif
   set undofile
 endif
 "call submode#enter_with('bufmove', 'n', '', 's>', '<C-w>>')
@@ -164,8 +171,6 @@ endif
 "call submode#map('bufmove', 'n', '', '<', '<C-w><')
 "call submode#map('bufmove', 'n', '', '+', '<C-w>+')
 "call submode#map('bufmove', 'n', '', '-', '<C-w>-')
-" undofileを無効化"
-set noundofile
 
 "virtualモードの時にスターで選択位置のコードを検索するようにする"
 xnoremap * :<C-u>call <SID>VSetSearch()<CR>/<C-R>=@/<CR><CR>
