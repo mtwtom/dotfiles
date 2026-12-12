@@ -23,7 +23,12 @@ function .... { Set-Location ../../.. }
 function vf { vim (fzf) }
 function nvf { nvim (fzf) }
 function wslu { wsl -d ubuntu }
-function tags { rm GPATH | rm GRTAGS |rm GTAGS | rm tags | gtags -v | ctags -R }
+# gtags と ctags のタグファイルを作り直す（順番に実行する）
+function tags {
+	Remove-Item GPATH, GRTAGS, GTAGS, tags -ErrorAction SilentlyContinue
+	gtags -v
+	ctags -R
+}
 
 # =============================================================
 # ghq + fzf
