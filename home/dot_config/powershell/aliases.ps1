@@ -23,6 +23,18 @@ function .... { Set-Location ../../.. }
 function vf { vim (fzf) }
 function nvf { nvim (fzf) }
 function wslu { wsl -d ubuntu }
+
+# yazi を起動し、終了時にそのディレクトリへ移動する
+function y {
+	$tmp = (New-TemporaryFile).FullName
+	yazi @args --cwd-file="$tmp"
+	$cwd = Get-Content -Path $tmp -Encoding UTF8
+	if (-not [String]::IsNullOrEmpty($cwd) -and $cwd -ne $PWD.Path) {
+		Set-Location -LiteralPath (Resolve-Path -LiteralPath $cwd).Path
+	}
+	Remove-Item -Path $tmp
+}
+
 # gtags と ctags のタグファイルを作り直す（順番に実行する）
 function tags {
 	Remove-Item GPATH, GRTAGS, GTAGS, tags -ErrorAction SilentlyContinue

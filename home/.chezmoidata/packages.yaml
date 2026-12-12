@@ -7,13 +7,20 @@ packages:
   common:
     - chezmoi
     - eza
+    - fd
+    - ffmpeg
     - fzf
     - gh
     - ghq
     - git
+    - imagemagick
+    - jq
     - neovim
+    - poppler
+    - resvg
     - ripgrep
     - vim
+    - yazi
     - zoxide
 
   # Windows

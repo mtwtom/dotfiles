@@ -28,6 +28,10 @@ Set-PSReadLineOption -ExtraPromptLineCount 1
 # eza: テーマ (theme.yml) を ~/.config/eza から読ませる
 $env:EZA_CONFIG_DIR = "$HOME\.config\eza"
 
+# yazi: ファイル種別の判定に Git for Windows 付属の file.exe を使う
+$yaziFile = "$env:USERPROFILE\scoop\apps\git\current\usr\bin\file.exe"
+if (Test-Path $yaziFile) { $env:YAZI_FILE_ONE = $yaziFile }
+
 # zoxide: z / zi でディレクトリ移動（promptの定義より後で読み込む）
 if (Get-Command zoxide -ErrorAction SilentlyContinue) {
     Invoke-Expression (& { (zoxide init powershell | Out-String) })
