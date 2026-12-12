@@ -11,8 +11,10 @@ local WORKSPACE_COLORS = {
 	copy_mode = "#39FF14",
 }
 
--- 前回の色を記録（不要な更新を避けるため）
-local last_color = nil
+-- ペインごとに前回送った色を記録する（不要な更新を避けるため）。
+-- inject_output はアクティブなペインにしか届かないので、全体で 1 つだけ記録すると
+-- ペインを切り替えた直後に、切り替えた先のペインの色がずれたままになる。
+local last_color = {}
 
 -- =============================================================================
 -- メイン処理
@@ -33,8 +35,9 @@ function module.apply_to_config(_)
 		}))
 
 		-- カーソル色変更（OSCエスケープシーケンスを使用）
-		if last_color ~= color then
-			last_color = color
+		local pane_id = pane:pane_id()
+		if last_color[pane_id] ~= color then
+			last_color[pane_id] = color
 			-- OSC 12 でカーソル色を変更: \x1b]12;<color>\x1b\\
 			pane:inject_output("\x1b]12;" .. color .. "\x1b\\")
 		end
