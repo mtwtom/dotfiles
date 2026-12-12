@@ -9,19 +9,10 @@ config.automatically_reload_config = true
 
 config.use_ime = true
 
---config.default_prog = {
---	"powershell.exe",
---	"-NoLogo",
---	"-NoExit",
---	"-ExecutionPolicy",
---	"Bypass",
---}
-config.default_prog = {
-	"pwsh.exe",
---	"-NoLogo",
---	"-NoProfileLoadTime",
-	"-NoExit",
-}
+-- Windows だけ pwsh を起動する。macOS / Linux はログインシェル（既定）のまま。
+if wezterm.target_triple:find("windows") then
+	config.default_prog = { "pwsh.exe", "-NoExit" }
+end
 
 -- 内蔵の Nerd Font は古く、eza が使う新しいアイコン（.yml の U+E8EB など）が無いので、
 -- 最新の Symbols Nerd Font Mono を代替フォントにする（scoop: nerd-fonts/NerdFontsSymbolsOnly）
