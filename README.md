@@ -51,6 +51,7 @@ chezmoi apply
 ### 4. 確認
 
 - PowerShell を開き直し、プロンプト・eza・zoxide が効いているか確認する。
+- macOS / Linux では `~/.zshrc` を配置する（brew の PATH、プロンプト、エイリアスなど）。zsh がログインシェルでなければ `chsh -s "$(command -v zsh)"` で切り替える。PC ごとの設定は管理外の `~/.zshrc.local` に書く。
 - `nvim` を起動すると LazyVim がプラグインをインストールする。
 - `extras/` 以下は chezmoi の管理外なので、必要に応じて手動で導入する。
 

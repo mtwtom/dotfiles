@@ -59,6 +59,7 @@ chezmoi init --apply --source "$dotfiles"
 
 cat <<EOF
 
-完了。シェルの設定に次の行がなければ追加する（brew を PATH に通すため）:
+完了。zsh では配置した ~/.zshrc が brew を PATH に通す。
+zsh 以外のシェルを使う場合は、その設定に次の行を追加する:
   eval "\$($(command -v brew) shellenv)"
 EOF
