@@ -49,13 +49,17 @@ Set-PsReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
 	Invoke-GhqFzfCd
 }
 
-# 履歴をfzfで検索して実行(Ctrl+r)
+# 履歴をfzfで検索して入力行に入れる(Ctrl+r)
+# 実行はせず入力行に置くので、編集してから Enter で実行でき、実行したコマンドは履歴にも残る。
 function Invoke-HistoryFzf {
 	$hist = (Get-PSReadLineOption).HistorySavePath
-	if (Test-Path $hist) {
-		$cmd = Get-Content $hist | fzf --tac
-		if ($cmd) { Invoke-Expression $cmd }
-	}
+	if (-not (Test-Path $hist)) { return }
+
+	$cmd = Get-Content $hist | fzf --tac
+	if (-not $cmd) { return }
+
+	[Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
+	[Microsoft.PowerShell.PSConsoleReadLine]::Insert($cmd)
 }
 
 Set-PSReadLineKeyHandler -Chord 'Ctrl+r' -ScriptBlock {
