@@ -66,13 +66,14 @@ Windows では `%LOCALAPPDATA%\nvim` も `~/.config/nvim` へのリンクとし�
 
 `home/AppData/Local/Microsoft/PowerToys/Keyboard Manager/` の 2 ファイルを `%LOCALAPPDATA%\Microsoft\PowerToys\Keyboard Manager\` に配置する。
 
-- `default.json.tmpl` — Keyboard Manager のエンジンが読むリマップ設定。各リマップの意味を chezmoi テンプレートのコメント（`{{/* */}}`）で書いてある。JSON はコメントを書けないので、テンプレートにして配置時にコメントを取り除いている。
-- `editorSettings.json` — 設定画面（エディタ）が読み書きする設定。シンボリックリンクとして配置する。
+- `default.json.tmpl` — Keyboard Manager のエンジンが読むリマップ設定
+- `editorSettings.json.tmpl` — 設定画面（エディタ）が読み書きする設定。`default.json.tmpl` と同じリマップを書いておかないと、設定画面で保存したときに古い内容で上書きされる
 
-`default.json` はテンプレートなのでリンクではなくコピーとして配置される。リマップを変えるときは次のどちらかにする。
+各リマップの意味を chezmoi テンプレートのコメント（`{{/* */}}`）で書いてある。JSON はコメントを書けないので、テンプレートにして配置時にコメントを取り除いている。
+テンプレートはシンボリックリンクではなくコピーとして配置されるので、リマップを変えるときは次のどちらかにする。
 
-- `default.json.tmpl` を直して `chezmoi apply` する。`editorSettings.json` は古いままなので、設定画面で保存すると `default.json` が古い内容で上書きされる。設定画面でも同じ変更をしておく。
-- 設定画面で変えてから、`chezmoi diff` で出た差分を `default.json.tmpl` に手で写す（`editorSettings.json` はリンクなのでそのままリポジトリに反映される）。写さずに `chezmoi apply` すると、`default.json` がテンプレートの内容に戻る。
+- 2 つのテンプレートを直して `chezmoi apply` する。`editorSettings.json.tmpl` に足すエントリの ID は、`[guid]::NewGuid()` などで作った一意な値にする。
+- 設定画面で変えてから、`chezmoi diff` で出た差分を 2 つのテンプレートに手で写す。写さずに `chezmoi apply` すると、設定画面での変更がテンプレートの内容に戻る。
 
 新しい PC では PowerToys を入れてから `chezmoi apply` し、反映されなければ PowerToys を再起動する。
 
