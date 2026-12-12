@@ -1,5 +1,13 @@
+{{- /*
+  PowerToys Keyboard Manager の設定画面（エディタ）が読み書きする設定。chezmoi apply でテンプレートのコメントを除いた JSON を配置する。
+  default.json.tmpl と同じリマップを書く。ID（GUID）は任意の一意な値でよい。
+  キーは仮想キーコード（10 進）を ; でつないだもの。
+    162 = 左 Ctrl / 164 = 左 Alt / 65〜90 = A〜Z
+  設定画面で変えた内容はこのファイルには戻らないので、手で反映する（README を参照）。
+*/ -}}
 {
   "ShortcutSettingsDictionary": {
+    {{- /* Ctrl+無変換 → 半角/全角 */}}
     "e6787748-8f71-4773-8e76-b810a25d1dc4": {
       "Id": "e6787748-8f71-4773-8e76-b810a25d1dc4",
       "Shortcut": {
@@ -23,6 +31,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+D → Delete */}}
     "71651bf1-8735-4aa2-bd6c-f414a89da54b": {
       "Id": "71651bf1-8735-4aa2-bd6c-f414a89da54b",
       "Shortcut": {
@@ -46,6 +55,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+H → Backspace */}}
     "f88defae-c192-4de7-84f9-419a25acfb9c": {
       "Id": "f88defae-c192-4de7-84f9-419a25acfb9c",
       "Shortcut": {
@@ -69,6 +79,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+M → Enter */}}
     "e0ca7e17-4024-4410-985f-c9130c5a707e": {
       "Id": "e0ca7e17-4024-4410-985f-c9130c5a707e",
       "Shortcut": {
@@ -92,6 +103,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Q → Alt+F4 */}}
     "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4": {
       "Id": "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4",
       "Shortcut": {
@@ -115,6 +127,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+A → Home */}}
     "14287d48-af41-4b1b-9649-9cdfd38bd80b": {
       "Id": "14287d48-af41-4b1b-9649-9cdfd38bd80b",
       "Shortcut": {
@@ -138,6 +151,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+E → End */}}
     "a002cc06-d15e-4454-a8dc-7cca445c583d": {
       "Id": "a002cc06-d15e-4454-a8dc-7cca445c583d",
       "Shortcut": {
@@ -161,6 +175,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+H → ← */}}
     "087c52e6-bbd1-498d-bf6e-353e685a4588": {
       "Id": "087c52e6-bbd1-498d-bf6e-353e685a4588",
       "Shortcut": {
@@ -184,6 +199,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+J → ↓ */}}
     "6b371cca-c60d-43e7-b89d-e102e170b5bb": {
       "Id": "6b371cca-c60d-43e7-b89d-e102e170b5bb",
       "Shortcut": {
@@ -207,6 +223,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+K → ↑ */}}
     "9ac9f3c7-1214-4856-858f-75e9151eaff7": {
       "Id": "9ac9f3c7-1214-4856-858f-75e9151eaff7",
       "Shortcut": {
@@ -230,6 +247,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+L → → */}}
     "8fb28577-5355-4073-bbfe-0075b9b4368d": {
       "Id": "8fb28577-5355-4073-bbfe-0075b9b4368d",
       "Shortcut": {
@@ -253,6 +271,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+N → PageDown */}}
     "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0": {
       "Id": "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0",
       "Shortcut": {
@@ -276,6 +295,7 @@
       ],
       "IsActive": true
     },
+    {{- /* Ctrl+Alt+P → PageUp */}}
     "ac7c099e-3258-49a8-9d2f-6379e0f50e56": {
       "Id": "ac7c099e-3258-49a8-9d2f-6379e0f50e56",
       "Shortcut": {
@@ -302,36 +322,36 @@
   },
   "ProfileDictionary": {
     "default": [
-      "e6787748-8f71-4773-8e76-b810a25d1dc4",
-      "71651bf1-8735-4aa2-bd6c-f414a89da54b",
-      "f88defae-c192-4de7-84f9-419a25acfb9c",
-      "e0ca7e17-4024-4410-985f-c9130c5a707e",
-      "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4",
-      "14287d48-af41-4b1b-9649-9cdfd38bd80b",
-      "a002cc06-d15e-4454-a8dc-7cca445c583d",
-      "087c52e6-bbd1-498d-bf6e-353e685a4588",
-      "6b371cca-c60d-43e7-b89d-e102e170b5bb",
-      "9ac9f3c7-1214-4856-858f-75e9151eaff7",
-      "8fb28577-5355-4073-bbfe-0075b9b4368d",
-      "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0",
-      "ac7c099e-3258-49a8-9d2f-6379e0f50e56"
+      "e6787748-8f71-4773-8e76-b810a25d1dc4", {{- /* Ctrl+無変換 → 半角/全角 */}}
+      "71651bf1-8735-4aa2-bd6c-f414a89da54b", {{- /* Ctrl+D → Delete */}}
+      "f88defae-c192-4de7-84f9-419a25acfb9c", {{- /* Ctrl+H → Backspace */}}
+      "e0ca7e17-4024-4410-985f-c9130c5a707e", {{- /* Ctrl+M → Enter */}}
+      "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4", {{- /* Ctrl+Q → Alt+F4 */}}
+      "14287d48-af41-4b1b-9649-9cdfd38bd80b", {{- /* Ctrl+Alt+A → Home */}}
+      "a002cc06-d15e-4454-a8dc-7cca445c583d", {{- /* Ctrl+Alt+E → End */}}
+      "087c52e6-bbd1-498d-bf6e-353e685a4588", {{- /* Ctrl+Alt+H → ← */}}
+      "6b371cca-c60d-43e7-b89d-e102e170b5bb", {{- /* Ctrl+Alt+J → ↓ */}}
+      "9ac9f3c7-1214-4856-858f-75e9151eaff7", {{- /* Ctrl+Alt+K → ↑ */}}
+      "8fb28577-5355-4073-bbfe-0075b9b4368d", {{- /* Ctrl+Alt+L → → */}}
+      "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0", {{- /* Ctrl+Alt+N → PageDown */}}
+      "ac7c099e-3258-49a8-9d2f-6379e0f50e56" {{- /* Ctrl+Alt+P → PageUp */}}
     ]
   },
   "ShortcutsByOperationType": {
     "RemapShortcut": [
-      "e6787748-8f71-4773-8e76-b810a25d1dc4",
-      "71651bf1-8735-4aa2-bd6c-f414a89da54b",
-      "f88defae-c192-4de7-84f9-419a25acfb9c",
-      "e0ca7e17-4024-4410-985f-c9130c5a707e",
-      "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4",
-      "14287d48-af41-4b1b-9649-9cdfd38bd80b",
-      "a002cc06-d15e-4454-a8dc-7cca445c583d",
-      "087c52e6-bbd1-498d-bf6e-353e685a4588",
-      "6b371cca-c60d-43e7-b89d-e102e170b5bb",
-      "9ac9f3c7-1214-4856-858f-75e9151eaff7",
-      "8fb28577-5355-4073-bbfe-0075b9b4368d",
-      "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0",
-      "ac7c099e-3258-49a8-9d2f-6379e0f50e56"
+      "e6787748-8f71-4773-8e76-b810a25d1dc4", {{- /* Ctrl+無変換 → 半角/全角 */}}
+      "71651bf1-8735-4aa2-bd6c-f414a89da54b", {{- /* Ctrl+D → Delete */}}
+      "f88defae-c192-4de7-84f9-419a25acfb9c", {{- /* Ctrl+H → Backspace */}}
+      "e0ca7e17-4024-4410-985f-c9130c5a707e", {{- /* Ctrl+M → Enter */}}
+      "0ed3f3a6-1f60-4bdf-b9a2-8d01cda28da4", {{- /* Ctrl+Q → Alt+F4 */}}
+      "14287d48-af41-4b1b-9649-9cdfd38bd80b", {{- /* Ctrl+Alt+A → Home */}}
+      "a002cc06-d15e-4454-a8dc-7cca445c583d", {{- /* Ctrl+Alt+E → End */}}
+      "087c52e6-bbd1-498d-bf6e-353e685a4588", {{- /* Ctrl+Alt+H → ← */}}
+      "6b371cca-c60d-43e7-b89d-e102e170b5bb", {{- /* Ctrl+Alt+J → ↓ */}}
+      "9ac9f3c7-1214-4856-858f-75e9151eaff7", {{- /* Ctrl+Alt+K → ↑ */}}
+      "8fb28577-5355-4073-bbfe-0075b9b4368d", {{- /* Ctrl+Alt+L → → */}}
+      "5edaaf30-3d13-4cc3-aa72-5f1f51bbebc0", {{- /* Ctrl+Alt+N → PageDown */}}
+      "ac7c099e-3258-49a8-9d2f-6379e0f50e56" {{- /* Ctrl+Alt+P → PageUp */}}
     ]
   },
   "ActiveProfile": "default"
