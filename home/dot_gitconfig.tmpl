@@ -4,6 +4,9 @@
 	email = {{ .gitEmail }}
 [init]
 	defaultBranch = main
+# .chezmoi.toml.tmpl の sourceDir（~/ghq/github.com/mtwtom/dotfiles）はこの場所が前提
+[ghq]
+	root = ~/ghq
 {{- if eq .chezmoi.os "windows" }}
 [credential]
 	helper = manager
