@@ -3,9 +3,23 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new()
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
 
 # プロンプト: ホームディレクトリを ~ で表示し、入力は次の行から行う
+# OSC 133（シェル統合）でプロンプトの始まり (A) と入力の始まり (B) を端末に知らせる。
+# WezTerm のコピーモードの [ ] z や Alt+[ Alt+] はこの印を頼りに動く。
 function prompt {
+    $esc = [char]27
     $path = $PWD.Path -replace ('^' + [regex]::Escape($HOME) + '(?=\\|$)'), '~'
-    "PS $path`n> "
+    "$esc]133;A$esc\PS $path`n> $esc]133;B$esc\"
+}
+
+# 入力を確定したら、コマンドの出力の始まり (OSC 133 C) を知らせる。
+# これがないと入力ゾーンが出力の終わりまで続いてしまう。
+if (Get-Command PSConsoleHostReadLine -ErrorAction SilentlyContinue) {
+    $global:__OriginalPSConsoleHostReadLine = $function:PSConsoleHostReadLine
+    function global:PSConsoleHostReadLine {
+        $line = $global:__OriginalPSConsoleHostReadLine.Invoke()
+        [Console]::Write("$([char]27)]133;C$([char]27)\")
+        $line
+    }
 }
 
 # 2行プロンプトをPSReadLineの再描画で崩さないための指定
