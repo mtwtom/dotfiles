@@ -13,7 +13,8 @@ function prompt {
 
 # 入力を確定したら、コマンドの出力の始まり (OSC 133 C) を知らせる。
 # これがないと入力ゾーンが出力の終わりまで続いてしまう。
-if (Get-Command PSConsoleHostReadLine -ErrorAction SilentlyContinue) {
+# . $PROFILE で読み直したときにラッパー自身を「元の関数」として保存すると無限に呼び合うので、保存は 1 回だけにする。
+if (-not $global:__OriginalPSConsoleHostReadLine -and (Get-Command PSConsoleHostReadLine -ErrorAction SilentlyContinue)) {
     $global:__OriginalPSConsoleHostReadLine = $function:PSConsoleHostReadLine
     function global:PSConsoleHostReadLine {
         $line = $global:__OriginalPSConsoleHostReadLine.Invoke()
