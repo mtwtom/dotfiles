@@ -1,0 +1,45 @@
+# インストールする CLI ツールの一覧。
+# chezmoi apply のとき .chezmoiscripts/ のスクリプトがこの一覧を読んでインストールする。
+# この一覧を変更すると、次の chezmoi apply でスクリプトが再実行される（run_onchange_）。
+# 一覧から消してもアンインストールはしない。
+packages:
+  # scoop と Homebrew でパッケージ名が同じもの
+  common:
+    - chezmoi
+    - eza
+    - fzf
+    - gh
+    - ghq
+    - git
+    - neovim
+    - ripgrep
+    - vim
+    - zoxide
+
+  # Windows
+  scoop:
+    buckets:
+      - extras
+      - nerd-fonts
+    apps:
+      - 7zip
+      - global
+      - marp
+      - nodejs
+      - plantuml
+      - universal-ctags
+      - wezterm
+      - nerd-fonts/NerdFontsSymbolsOnly
+
+  # macOS / Linux
+  brew:
+    formulae:
+      - global
+      - marp-cli
+      - node
+      - plantuml
+      - universal-ctags
+    # macOS のみ（Linux の Homebrew では cask は使えない）
+    casks:
+      - wezterm
+      - font-symbols-only-nerd-font
