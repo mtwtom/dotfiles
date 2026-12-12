@@ -1,0 +1,89 @@
+{{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") -}}
+#!/bin/bash
+# .chezmoidata/packages.yaml に書いたパッケージを Homebrew でインストールする。
+# 入っていないパッケージごとに y/N で確認する（Enter は No = スキップ）。
+# 描画結果（パッケージ一覧）が変わると chezmoi apply で再実行される（run_onchange_）。
+set -euo pipefail
+
+if ! command -v brew >/dev/null 2>&1; then
+  for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    if [ -x "$brew" ]; then
+      eval "$("$brew" shellenv)"
+      break
+    fi
+  done
+fi
+if ! command -v brew >/dev/null 2>&1; then
+  echo "brew が見つからない。先に dotfiles の install.sh を実行する。" >&2
+  exit 1
+fi
+
+# "種類 名前" の一覧（種類は formula / cask）
+packages=(
+{{- range .packages.common }}
+  "formula {{ . }}"
+{{- end }}
+{{- range .packages.brew.formulae }}
+  "formula {{ . }}"
+{{- end }}
+{{- if eq .chezmoi.os "darwin" }}
+{{- range .packages.brew.casks }}
+  "cask {{ . }}"
+{{- end }}
+{{- end }}
+)
+
+missing=()
+for entry in "${packages[@]}"; do
+  read -r kind name <<<"$entry"
+  if ! brew list "--$kind" "$name" >/dev/null 2>&1; then
+    missing+=("$entry")
+  fi
+done
+
+if [ ${#missing[@]} -eq 0 ]; then
+  echo "brew: all packages are already installed."
+  exit 0
+fi
+
+# 確認はターミナルから読む。ターミナルがなければ何も入れない。
+if ! { exec 3</dev/tty; } 2>/dev/null; then
+  echo "brew: not an interactive terminal, skipped: ${missing[*]#* }" >&2
+  exit 0
+fi
+
+confirm() {
+  local answer
+  while true; do
+    printf 'Install %s? [y/N] ' "$1"
+    read -r -u 3 answer || return 1
+    case "$(printf '%s' "$answer" | tr '[:upper:]' '[:lower:]')" in
+      y | yes) return 0 ;;
+      "" | n | no) return 1 ;;
+      *) echo "Please answer y or n." ;;
+    esac
+  done
+}
+
+echo "brew: ${#missing[@]} package(s) not installed."
+skipped=()
+failed=()
+for entry in "${missing[@]}"; do
+  read -r kind name <<<"$entry"
+  if ! confirm "$name"; then
+    skipped+=("$name")
+    continue
+  fi
+  if ! brew install "--$kind" "$name"; then
+    failed+=("$name")
+  fi
+done
+
+if [ ${#skipped[@]} -gt 0 ]; then
+  echo "brew: skipped: ${skipped[*]}"
+fi
+if [ ${#failed[@]} -gt 0 ]; then
+  echo "brew: failed to install: ${failed[*]}" >&2
+  exit 1
+fi
+{{ end -}}
