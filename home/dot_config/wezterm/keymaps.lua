@@ -24,8 +24,8 @@ local keys = {
 	-- Tab新規作成
 	{ key = "t", mods = "SHIFT|CTRL", action = act({ SpawnTab = "CurrentPaneDomain"}) },
 	{ key = "t", mods = "LEADER", action = act({ SpawnTab = "CurrentPaneDomain"}) },
-	-- Tabを閉じる
-	{ key = "w", mods = "CTRL", action = act({ CloseCurrentTab = { confirm = true } }) },
+	-- Tabを閉じる（Ctrl+W はシェルや Vim の単語削除と被るので LEADER にする）
+	{ key = "w", mods = "LEADER", action = act({ CloseCurrentTab = { confirm = true } }) },
 
 	-- Pane作成・分割
 	{ key = "s", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
