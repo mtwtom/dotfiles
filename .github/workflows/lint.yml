@@ -1,0 +1,122 @@
+# 設定ファイルの構文・書式とテンプレートの描画を機械的に確認する。
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  STYLUA_VERSION: v2.6.0
+
+jobs:
+  stylua:
+    name: StyLua
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install StyLua
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$STYLUA_VERSION" --repo JohnnyMorganz/StyLua \
+            --pattern stylua-linux-x86_64.zip --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP/stylua-linux-x86_64.zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: stylua --check .
+
+  chezmoi:
+    name: chezmoi (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install chezmoi
+        if: runner.os != 'Windows'
+        run: |
+          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install chezmoi (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '$env:RUNNER_TEMP\bin'"
+          "$env:RUNNER_TEMP\bin" >> $env:GITHUB_PATH
+      # .chezmoi.toml.tmpl を描画して設定ファイルを作る（初回の入力はここで渡す）
+      - name: chezmoi init
+        run: >-
+          chezmoi init --source "$GITHUB_WORKSPACE"
+          --promptString "Git user.name=ci"
+          --promptString "Git user.email=ci@example.com"
+      # 一時ディレクトリへの dry run で、この OS で配置されるすべてのテンプレートを描画する
+      - name: chezmoi apply --dry-run
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          chezmoi apply --dry-run --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/home"
+
+  shell:
+    name: ShellCheck / zsh / Vim
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install chezmoi, zsh and Vim
+        run: |
+          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          sudo apt-get update
+          sudo apt-get install -y zsh vim
+      - name: Render the Homebrew install script
+        run: >-
+          chezmoi execute-template --source "$GITHUB_WORKSPACE"
+          < home/.chezmoiscripts/run_onchange_before_install-packages-unix.sh.tmpl
+          > "$RUNNER_TEMP/install-packages-unix.sh"
+      - name: ShellCheck
+        run: shellcheck install.sh "$RUNNER_TEMP/install-packages-unix.sh"
+      - name: zsh -n
+        run: zsh -n home/dot_zshrc
+      # vimrc を読み込み、エラーが出たら失敗にする
+      - name: Load vimrc
+        run: |
+          home="$RUNNER_TEMP/vimhome"
+          mkdir -p "$home/.config"
+          ln -s "$GITHUB_WORKSPACE/home/dot_config/vim" "$home/.config/vim"
+          HOME="$home" vim -Nu "$home/.config/vim/vimrc" -i NONE -es \
+            -c 'if v:errmsg !=# "" | verbose echomsg v:errmsg | cquit | endif' \
+            -c 'qa!'
+
+  powershell:
+    name: PSScriptAnalyzer
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install chezmoi
+        run: |
+          iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '$env:RUNNER_TEMP\bin'"
+          "$env:RUNNER_TEMP\bin" >> $env:GITHUB_PATH
+      - name: Render the scoop install script
+        run: |
+          Get-Content -Raw home/.chezmoiscripts/run_onchange_before_install-packages-windows.ps1.tmpl |
+            chezmoi execute-template --source $env:GITHUB_WORKSPACE |
+            Set-Content "$env:RUNNER_TEMP/install-packages-windows.ps1"
+      - name: Invoke-ScriptAnalyzer
+        run: |
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          }
+          $files = @(git ls-files '*.ps1') + "$env:RUNNER_TEMP/install-packages-windows.ps1"
+          $results = $files | ForEach-Object { Invoke-ScriptAnalyzer -Path $_ -Settings ./PSScriptAnalyzerSettings.psd1 }
+          $results | Format-Table -AutoSize Severity, RuleName, ScriptName, Line, Message | Out-String -Width 300
+          if ($results) { exit 1 }
