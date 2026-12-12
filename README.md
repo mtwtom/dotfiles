@@ -130,3 +130,7 @@ dotfiles/
 - Windows で scoop 以外（winget など）で同じツールを入れていると、二重にインストールされる。scoop に統一する。
 - `.ps1` のスクリプトは ASCII のみで書く（Windows PowerShell 5.1 は BOM なしのファイルを ANSI コードページで読むため）。
 - `home/.chezmoi.toml.tmpl` を変更したら `chezmoi init` を実行し直す（`.ps1` を実行する PowerShell の設定もここにある）。
+
+## ライセンス
+
+[MIT](LICENSE)。ただし他のプロジェクトから取り込んだファイル・元にしたファイルはそれぞれのライセンスに従う（一覧は [NOTICE](NOTICE)）。

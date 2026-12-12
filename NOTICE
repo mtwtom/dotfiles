@@ -1,0 +1,30 @@
+This repository is licensed under the MIT License (see LICENSE), except for the
+files listed below, which come from or are based on third-party projects and
+remain under their own licenses.
+
+--------------------------------------------------------------------------------
+home/dot_config/vim/autoload/gtags.vim
+  Part of GNU GLOBAL.
+  Copyright (c) 2004-2019 Tama Communications Corporation
+  License: GNU General Public License, version 3 or later (see the file header)
+  https://www.gnu.org/software/global/
+
+--------------------------------------------------------------------------------
+home/dot_config/vim/autoload/plug.vim
+  vim-plug
+  Copyright (c) 2024 Junegunn Choi
+  License: MIT (see the file header)
+  https://github.com/junegunn/vim-plug
+
+--------------------------------------------------------------------------------
+home/dot_config/nvim/colors/mtwnight.lua
+  Based on the "moon" style of tokyonight.nvim and modified (colors changed).
+  Copyright (c) Folke Lemaitre
+  License: Apache License, Version 2.0
+  https://github.com/folke/tokyonight.nvim
+  https://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+extras/AutoHotKey/gtk-emacs-theme-like.ahk
+  Forked from emacs.ahk.
+  https://github.com/usi3/emacs.ahk
