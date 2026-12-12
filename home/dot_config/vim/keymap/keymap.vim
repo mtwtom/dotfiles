@@ -50,8 +50,14 @@ nnoremap sv :<C-u>vs<CR>
 " Windowを閉じる"
 nnoremap sq :<C-u>q<CR>
 nnoremap sQ :<C-u>bd<CR>
-nnoremap sb :<C-u>Unite buffer_tab -buffer-name=file<CR>
-nnoremap sB :<C-u>Unite buffer -buffer-name=file<CR>
+
+" バッファ一覧から選んで開く（Neovim は Snacks のピッカー、Vim は :ls の後に番号か名前を入力）
+if has('nvim')
+	nnoremap sb <Cmd>lua Snacks.picker.buffers()<CR>
+else
+	nnoremap sb :<C-u>ls<CR>:b<Space>
+endif
+
 nnoremap <C-z> :<C-u>undo<CR>
 
 " 数字のインクリメントとデクリメントを分かりやすく"
