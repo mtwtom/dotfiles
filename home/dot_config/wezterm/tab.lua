@@ -172,7 +172,7 @@ function module.apply_to_config(config)
 		  or "-"
 		
 		-- アイコン
-		local icon, icon_color = get_icon_and_color(process_name, pane_title, domain_name)
+		local icon, icon_color = get_icon_and_color(process_name, pane_title, pane.domain_name)
 		
 		-- タイトルの整形（アイコン分ちょい引く）
 		local title = " " .. wezterm.truncate_right(title_text, max_width - 7) .. " "
