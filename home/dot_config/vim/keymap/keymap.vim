@@ -7,10 +7,6 @@ nnoremap <Esc><Esc> :nohlsearch<CR><ESC>
 
 " Normalモード時にsを入力しても何もしない "
 nnoremap s <Nop>
-nnoremap H <Nop>
-nnoremap J <Nop>
-nnoremap K <Nop>
-nnoremap L <Nop>
 
 " 下のWindowにカーソルを移動 "
 nnoremap sj <C-w>j
@@ -63,14 +59,14 @@ nnoremap + <C-a>
 nnoremap - <C-x>
 
 " Shift + 矢印でウィンドウサイズを変更"
-nnoremap <S-Left> <C-w><<CR>
-nnoremap <S-Right> <C-w>><CR>
-nnoremap <S-Up> <C-w>-<CR>
-nnoremap <S-Down> <C-w>+<CR>
-nnoremap H <C-w><<CR>
-nnoremap L <C-w>><CR>
-nnoremap K <C-w>-<CR>
-nnoremap J <C-w>+<CR>
+nnoremap <S-Left> <C-w><
+nnoremap <S-Right> <C-w>>
+nnoremap <S-Up> <C-w>-
+nnoremap <S-Down> <C-w>+
+nnoremap H <C-w><
+nnoremap L <C-w>>
+nnoremap K <C-w>-
+nnoremap J <C-w>+
 
 " C言語の括弧とクォーテーションの自動補完
 inoremap { {}<LEFT>
