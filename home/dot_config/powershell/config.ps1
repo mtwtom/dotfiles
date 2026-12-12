@@ -5,16 +5,24 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new()
 # プロンプト: ホームディレクトリを ~ で表示し、入力は次の行から行う
 # OSC 133（シェル統合）でプロンプトの始まり (A) と入力の始まり (B) を端末に知らせる。
 # WezTerm のコピーモードの [ ] z や Alt+[ Alt+] はこの印を頼りに動く。
+# 印は対応している端末（WezTerm、Windows Terminal）でだけ出す。
+# 単独のコンソールウィンドウ (conhost) では ]133;A のような文字として見えることがあるため。
+$global:__UseOsc133 = ($env:TERM_PROGRAM -eq 'WezTerm') -or [bool]$env:WT_SESSION
+
 function prompt {
-    $esc = [char]27
     $path = $PWD.Path -replace ('^' + [regex]::Escape($HOME) + '(?=\\|$)'), '~'
-    "$esc]133;A$esc\PS $path`n> $esc]133;B$esc\"
+    if ($global:__UseOsc133) {
+        $esc = [char]27
+        "$esc]133;A$esc\PS $path`n> $esc]133;B$esc\"
+    } else {
+        "PS $path`n> "
+    }
 }
 
 # 入力を確定したら、コマンドの出力の始まり (OSC 133 C) を知らせる。
 # これがないと入力ゾーンが出力の終わりまで続いてしまう。
 # . $PROFILE で読み直したときにラッパー自身を「元の関数」として保存すると無限に呼び合うので、保存は 1 回だけにする。
-if (-not $global:__OriginalPSConsoleHostReadLine -and (Get-Command PSConsoleHostReadLine -ErrorAction SilentlyContinue)) {
+if ($global:__UseOsc133 -and -not $global:__OriginalPSConsoleHostReadLine -and (Get-Command PSConsoleHostReadLine -ErrorAction SilentlyContinue)) {
     $global:__OriginalPSConsoleHostReadLine = $function:PSConsoleHostReadLine
     function global:PSConsoleHostReadLine {
         $line = $global:__OriginalPSConsoleHostReadLine.Invoke()
