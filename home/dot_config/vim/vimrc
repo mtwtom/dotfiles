@@ -48,7 +48,10 @@ set guioptions-=m
 set guioptions+=R
 
 " ヤンクでクリップボードにコピー
-set clipboard=unnamed,autoselect
+" クリップボード機能なしでビルドされた Vim（Linux の vim パッケージなど）では設定するとエラーになる
+if has('clipboard')
+	set clipboard=unnamed,autoselect
+endif
 
 " auto reload .vimrc
 augroup source-vimrc
