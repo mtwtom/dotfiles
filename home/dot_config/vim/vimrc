@@ -58,11 +58,10 @@ augroup source-vimrc
         autocmd BufWritePost *gvimrc if has('gui_running') | source $MYGVIMRC | endif
 augroup END
 
-" ウィンドウの縦幅
-set lines=100
-
-" ウィンドウの横幅
-set columns=300
+" ウィンドウの縦幅・横幅（GVim のみ。ターミナルの Vim では端末のサイズを変えない）
+if has('gui_running')
+	set lines=100 columns=300
+endif
 
 " インサートモードから抜けると自動的にIMEをオフにする"
 set imdisable
