@@ -1,0 +1,5 @@
+# 全リポジトリ共通の ignore。~/.config/git/ignore は git が既定で読む（core.excludesFile の設定は不要）。
+# プロジェクト固有のものは各リポジトリの .gitignore に書く。
+
+# macOS の Finder が作るファイル
+.DS_Store

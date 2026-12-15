@@ -70,6 +70,7 @@ Windows では `%LOCALAPPDATA%\nvim` も `~/.config/nvim` へのリンクとし�
 - `git config --global` で変えた内容は `chezmoi apply` で元に戻るので、全 PC 共通の設定はテンプレートに書く。
 - `gh auth setup-git` や Git Credential Manager の初期設定など、ツールも `~/.gitconfig` に直接書き込む。次の `chezmoi apply` で「書き換えられているが上書きしてよいか」と聞かれたら、上書きする前に `chezmoi diff` で差分を見て、ツールが書き足した設定を `~/.gitconfig.local`（PC ごと）かテンプレート（全 PC 共通）へ移す。そのまま上書きするとその設定は消える。
 - `~/ghq/github.com/mtwtom/` 以下のリポジトリでは、`agentfiles` の Git フックを使う（`includeIf`）。読み込む `~/.config/agentfiles/hooks.gitconfig` は `agentfiles` の `scripts/install.sh` / `install.ps1` が作る。このファイルがない PC では何も起きない。
+- 全リポジトリ共通で無視するファイル（`.DS_Store` など）は `home/dot_config/git/ignore` に書く。`~/.config/git/ignore` に配置され、git が既定で読む。
 - PC ごとの設定は管理外の `~/.gitconfig.local` に書く（`~/.gitconfig` の最後で読み込む）。会社のリポジトリだけメールアドレスを変える例:
 
   ```ini
