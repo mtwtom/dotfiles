@@ -3,3 +3,12 @@
 
 # macOS の Finder が作るファイル
 .DS_Store
+
+# gtags が作るタグファイル（zsh / PowerShell の tags 関数で作り直す）
+# ctags の tags は名前が一般的で正規のファイルまで除外しかねないので、必要なリポジトリの .gitignore に書く。
+GPATH
+GRTAGS
+GTAGS
+
+# Claude Code の PC ごとの設定
+**/.claude/settings.local.json
