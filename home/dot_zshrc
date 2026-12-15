@@ -33,6 +33,11 @@ add-zsh-hook preexec _osc133_output
 # eza: テーマ (theme.yml) を ~/.config/eza から読ませる
 export EZA_CONFIG_DIR="$HOME/.config/eza"
 
+# よく使う設定ディレクトリ（cd $WEZTERM のように使う）
+CONFIG="$HOME/.config"
+VIMRC="$CONFIG/vim"
+WEZTERM="$CONFIG/wezterm"
+
 alias g=git
 alias v=vim
 alias nv=nvim
@@ -53,6 +58,29 @@ y() {
   IFS= read -r -d '' cwd < "$tmp"
   [[ -n $cwd && $cwd != "$PWD" ]] && builtin cd -- "$cwd"
   rm -f -- "$tmp"
+}
+
+# gtags と ctags のタグファイルを作り直す（順番に実行する）
+tags() {
+  rm -f GPATH GRTAGS GTAGS tags
+  gtags -v
+  ctags -R
+}
+
+# fzf で選んだファイルを vim / nvim で開く（選ばずに抜けたら何もしない）
+vf() {
+  local file
+  file=$(fzf) && vim -- "$file"
+}
+nvf() {
+  local file
+  file=$(fzf) && nvim -- "$file"
+}
+
+# fzf でサブディレクトリを選んで移動する（fd と名前がぶつからないよう fcd）。隠しディレクトリは除く
+fcd() {
+  local dir
+  dir=$(find . -mindepth 1 -name '.*' -prune -o -type d -print 2>/dev/null | fzf) && cd -- "$dir"
 }
 
 # fzf: Ctrl+R で履歴、Ctrl+T でファイルを検索する
