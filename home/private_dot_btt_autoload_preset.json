@@ -257,21 +257,6 @@
           "BTTAutoAdaptToKeyboardLayout": 0
         },
         {
-          "BTTGestureNotes": "Ctrl+B → ←",
-          "BTTLastUpdatedAt": 1797326476.759759,
-          "BTTTriggerClass": "BTTTriggerTypeKeyboardShortcut",
-          "BTTUUID": "7F300A3B-C971-4738-BB98-70650DE1E26B",
-          "BTTShortcutToSend": "123",
-          "BTTAdditionalConfiguration": "262144",
-          "BTTShortcutKeyboardType": 0,
-          "BTTTriggerOnDown": 1,
-          "BTTShortcutKeyCode": 11,
-          "BTTShortcutAdvancedModifierKeys": "262144",
-          "BTTShortcutModifierKeys": 262144,
-          "BTTOrder": 11,
-          "BTTAutoAdaptToKeyboardLayout": 0
-        },
-        {
           "BTTGestureNotes": "Cmd+0 → F10",
           "BTTLastUpdatedAt": 1797326476.759748,
           "BTTTriggerClass": "BTTTriggerTypeKeyboardShortcut",
