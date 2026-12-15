@@ -51,6 +51,8 @@ packages:
       - universal-ctags
     # macOS のみ（Linux の Homebrew では cask は使えない）
     casks:
+      - alfred@5
+      - bettertouchtool
       - firefox
       - wezterm
       - font-symbols-only-nerd-font
