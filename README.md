@@ -5,7 +5,7 @@
 ## 構成
 
 - `home/` — chezmoi のソース（`.chezmoiroot` で指定）。`~` に配置される。
-- `extras/` — 手動で導入するもの（AutoHotKey、BetterTouchTool、VS Code テーマ）。
+- `extras/` — 手動で導入するもの（AutoHotKey、VS Code テーマ）。
 - `install.ps1` / `install.sh` — 新しい PC で最初に 1 回だけ実行するブートストラップスクリプト（「セットアップ」を参照）。
 
 ## セットアップ
@@ -115,13 +115,23 @@ BetterTouchTool は起動時にこのファイルを見るが、**取り込む�
 - 設定画面で変えた内容はこのファイルに書き戻されない。次のコマンドで書き出し、差分を確認してから `chezmoi apply` してコミットする。
 
   ```sh
-  osascript -e "tell application \"BetterTouchTool\" to export_preset \"Default\" outputPath \"$HOME/ghq/github.com/mtwtom/dotfiles/home/private_dot_btt_autoload_preset.json\" compress false includeSettings false"
+  osascript -e 'tell application "BetterTouchTool" to export_preset "Default" outputPath "/tmp/btt-export.json" compress false includeSettings false'
+  # 説明（BTTGestureNotes）を各項目の先頭に移して保存する
+  /usr/bin/python3 - /tmp/btt-export.json ~/ghq/github.com/mtwtom/dotfiles/home/private_dot_btt_autoload_preset.json <<'EOF'
+  import json, sys
+  key = "BTTGestureNotes"
+  notes_first = lambda o: {key: o[key], **o} if key in o else o
+  with open(sys.argv[1], encoding="utf-8") as f:
+      data = json.load(f, object_hook=notes_first)
+  with open(sys.argv[2], "w", encoding="utf-8") as f:
+      f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+  EOF
   ```
 
+- 各項目の説明は `BTTGestureNotes`（設定画面のメモ欄）に書く。JSON にはコメントを書けないが、メモは書き出しても残る。書き出すと項目の途中に入るので、上のコマンドで先頭に移している（順番は動作に影響しない）。
 - 書き出すと、設定を変えていなくても `BTTPresetUUID` と項目の並び順が変わることがある。
 - 公開リポジトリなので、コミットする前にスクリプトや定型文に個人情報が入っていないか確認する。ライセンスファイルや `~/Library/Application Support/BetterTouchTool/` は管理しない。
 - 起動回数などの状態が混ざるので、アプリ全体の設定は含めない（`includeSettings false`）。
-- `extras/BetterTouchTool/` は以前のプリセット。キー割り当てとジェスチャーは上のファイルに統合済み。
 
 ## CLI ツールの管理
 
