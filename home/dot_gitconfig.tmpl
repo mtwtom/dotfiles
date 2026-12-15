@@ -21,6 +21,11 @@
 	process = git-lfs filter-process
 	required = true
 
+# mtwtom 以下のリポジトリで agentfiles の Git フックを使う。
+# 読み込むファイルは agentfiles の scripts/install が作る。なければ git は無視する。
+[includeIf "gitdir/i:~/ghq/github.com/mtwtom/"]
+	path = ~/.config/agentfiles/hooks.gitconfig
+
 # PC ごとの設定（会社用のメールアドレスの切り替えなど）は管理外の ~/.gitconfig.local に書く。
 # 後に書いた設定が優先されるので、最後に読み込む。
 [include]
