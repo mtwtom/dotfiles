@@ -34,6 +34,7 @@ packages:
       - global
       - marp
       - nodejs
+      - obsidian
       - plantuml
       - universal-ctags
       - wezterm
@@ -54,5 +55,6 @@ packages:
       - alfred@5
       - bettertouchtool
       - firefox
+      - obsidian
       - wezterm
       - font-symbols-only-nerd-font
