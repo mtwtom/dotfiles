@@ -5,7 +5,6 @@
 ## 構成
 
 - `home/` — chezmoi のソース（`.chezmoiroot` で指定）。`~` に配置される。
-- `extras/` — 手動で導入するもの（VS Code テーマ）。
 - `install.ps1` / `install.sh` — 新しい PC で最初に 1 回だけ実行するブートストラップスクリプト（「セットアップ」を参照）。
 
 ## セットアップ
@@ -53,7 +52,7 @@ chezmoi apply
 - PowerShell を開き直し、プロンプト・eza・zoxide が効いているか確認する。
 - macOS / Linux では `~/.zshrc` を配置する（brew の PATH、プロンプト、エイリアスなど）。zsh がログインシェルでなければ `chsh -s "$(command -v zsh)"` で切り替える。PC ごとの設定は管理外の `~/.zshrc.local` に書く。
 - `nvim` を起動すると LazyVim がプラグインをインストールする。
-- `extras/` 以下は chezmoi の管理外なので、必要に応じて手動で導入する。
+- VS Code テーマ（`home/dot_vscode/extensions/theme-members/`）は `~/.vscode/extensions/theme-members/` に配置される。VS Code を再起動し、配色テーマの一覧から `TN_Theme` を選ぶ。
 
 ## 運用
 
