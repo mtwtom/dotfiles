@@ -12,3 +12,6 @@ GTAGS
 
 # Claude Code の PC ごとの設定
 **/.claude/settings.local.json
+
+# パスワードや API キーが入りやすいファイル（書き忘れへの保険。使うリポジトリの .gitignore にも書く）
+.env
