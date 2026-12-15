@@ -5,7 +5,7 @@
 ## 構成
 
 - `home/` — chezmoi のソース（`.chezmoiroot` で指定）。`~` に配置される。
-- `extras/` — 手動で導入するもの（AutoHotKey、VS Code テーマ）。
+- `extras/` — 手動で導入するもの（VS Code テーマ）。
 - `install.ps1` / `install.sh` — 新しい PC で最初に 1 回だけ実行するブートストラップスクリプト（「セットアップ」を参照）。
 
 ## セットアップ

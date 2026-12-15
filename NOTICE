@@ -23,8 +23,3 @@ home/dot_config/nvim/colors/mtwnight.lua
   License: Apache License, Version 2.0
   https://github.com/folke/tokyonight.nvim
   https://www.apache.org/licenses/LICENSE-2.0
-
---------------------------------------------------------------------------------
-extras/AutoHotKey/gtk-emacs-theme-like.ahk
-  Forked from emacs.ahk.
-  https://github.com/usi3/emacs.ahk
