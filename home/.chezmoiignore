@@ -7,3 +7,6 @@ AppData
 .vimrc
 .zshrc
 {{ end }}
+{{ if ne .chezmoi.os "darwin" }}
+.btt_autoload_preset.json
+{{ end }}

@@ -99,6 +99,30 @@ Windows では `%LOCALAPPDATA%\nvim` も `~/.config/nvim` へのリンクとし�
 
 新しい PC では PowerToys を入れてから `chezmoi apply` し、反映されなければ PowerToys を再起動する。
 
+### BetterTouchTool（macOS）
+
+`home/private_dot_btt_autoload_preset.json` を `~/.btt_autoload_preset.json` に配置する（`private_` を付けて、シンボリックリンクではなくコピーにしている）。
+BetterTouchTool は起動時にこのファイルを見るが、**取り込むのは同じプリセットがまだないときだけ**（6.339 で確認）。
+
+- 新しい PC: 配置してから BetterTouchTool を起動すると取り込まれる。空の `Default` プリセットも別に作られるので、設定画面で空のほうを削除する。
+- すでに設定がある PC: `chezmoi apply` だけでは反映されない。BetterTouchTool を起動した状態で次を実行すると、`Default` プリセットがファイルの内容に置き換わる。書き出していない変更は消える。
+
+  ```sh
+  cp ~/.btt_autoload_preset.json /tmp/Default.bttpreset
+  osascript -e 'tell application "BetterTouchTool" to import_preset "/tmp/Default.bttpreset"'
+  ```
+
+- 設定画面で変えた内容はこのファイルに書き戻されない。次のコマンドで書き出し、差分を確認してから `chezmoi apply` してコミットする。
+
+  ```sh
+  osascript -e "tell application \"BetterTouchTool\" to export_preset \"Default\" outputPath \"$HOME/ghq/github.com/mtwtom/dotfiles/home/private_dot_btt_autoload_preset.json\" compress false includeSettings false"
+  ```
+
+- 書き出すと、設定を変えていなくても `BTTPresetUUID` と項目の並び順が変わることがある。
+- 公開リポジトリなので、コミットする前にスクリプトや定型文に個人情報が入っていないか確認する。ライセンスファイルや `~/Library/Application Support/BetterTouchTool/` は管理しない。
+- 起動回数などの状態が混ざるので、アプリ全体の設定は含めない（`includeSettings false`）。
+- `extras/BetterTouchTool/` は以前のプリセット。キー割り当てとジェスチャーは上のファイルに統合済み。
+
 ## CLI ツールの管理
 
 インストールする CLI ツールは `home/.chezmoidata/packages.yaml` の 1 ファイルで管理する。
