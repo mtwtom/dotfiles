@@ -10,6 +10,9 @@ for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbre
 done
 unset brew
 
+# cargo などで入れたコマンド。下の eza / zoxide の有無の判定より前に PATH に通す
+export PATH="$HOME/.local/bin:$PATH"
+
 # EDITOR が vim でも、キー操作は emacs 風にする
 bindkey -e
 
@@ -110,4 +113,3 @@ fi
 if [[ -r ~/.zshrc.local ]]; then
   source ~/.zshrc.local
 fi
-export PATH="$HOME/.local/bin:$PATH"
