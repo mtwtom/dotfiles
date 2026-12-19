@@ -9,6 +9,12 @@ config.automatically_reload_config = true
 
 config.use_ime = true
 
+-- macOS だけ、Ctrl 付きのキーも日本語入力に渡す。
+-- 確定前の文字を Ctrl+H で 1 文字ずつ消したり、Ctrl+J / K / L で変換したりできるようにする。
+if wezterm.target_triple:find("darwin") then
+	config.macos_forward_to_ime_modifier_mask = "SHIFT|CTRL"
+end
+
 -- Windows だけ pwsh を起動する。macOS / Linux はログインシェル（既定）のまま。
 if wezterm.target_triple:find("windows") then
 	config.default_prog = { "pwsh.exe", "-NoExit" }
