@@ -11,7 +11,7 @@ done
 unset brew
 
 # cargo などで入れたコマンド。下の eza / zoxide の有無の判定より前に PATH に通す
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
 
 # EDITOR が vim でも、キー操作は emacs 風にする
 bindkey -e
