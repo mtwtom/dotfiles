@@ -16,6 +16,11 @@ export PATH="$HOME/.local/bin:$PATH"
 # EDITOR が vim でも、キー操作は emacs 風にする
 bindkey -e
 
+# Esc で入力中の文字をすべて消す（PowerShell の Esc に合わせる）。消した文字は Ctrl+Y で戻せる
+bindkey '^[' kill-buffer
+# Esc のあとに続くキーを待つ時間（初期値 0.4 秒）を 0.01 秒にして、Esc をすぐ効かせる
+KEYTIMEOUT=1
+
 # 履歴
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
