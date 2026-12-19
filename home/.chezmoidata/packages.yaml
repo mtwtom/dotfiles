@@ -20,6 +20,7 @@ packages:
     - poppler
     - resvg
     - ripgrep
+    - uv
     - vim
     - yazi
     - zoxide
