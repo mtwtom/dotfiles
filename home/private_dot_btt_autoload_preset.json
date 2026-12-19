@@ -33,6 +33,15 @@
       ]
     },
     {
+      "BTTAppBundleIdentifier": "com.github.wez.wezterm",
+      "BTTAppName": "WezTerm",
+      "BTTAppAutoInvertIcon": 1,
+      "BTTAppSpecificSettings": {
+        "BTTDisableBTT": true
+      },
+      "BTTTriggers": []
+    },
+    {
       "BTTAppBundleIdentifier": "com.apple.finder",
       "BTTAppName": "Finder",
       "BTTAppAutoInvertIcon": 1,
