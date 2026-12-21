@@ -13,6 +13,8 @@ hi TabLine term=bold ctermfg=black ctermbg=darkgray
 hi TabLineSel term=bold ctermfg=black ctermbg=darkgreen
 hi TabLineFill term=bold ctermbg=black
 hi Comment ctermfg=darkgreen
+" Rust の /// などのドキュメントコメントも、ほかのコメントと同じ色にする。
+hi! link SpecialComment Comment
 hi LineNr ctermfg=darkgray
 hi CursorColumn term=bold ctermfg=black ctermbg=darkgray
 hi CursorLine ctermfg=black ctermbg=blue
