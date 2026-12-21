@@ -152,6 +152,8 @@ local groups = {
 	SignColumnSB = { fg = c.fg_gutter, bg = c.bg_dark },
 	Special = { fg = c.blue1 },
 	SpecialKey = { fg = c.dark3 },
+	-- Rust の /// などのドキュメントコメントも、ほかのコメントと同じ色にする。
+	SpecialComment = { link = "Comment" },
 	SpellBad = { sp = c.red1, undercurl = true },
 	SpellCap = { sp = c.yellow, undercurl = true },
 	SpellLocal = { sp = c.blue2, undercurl = true },
